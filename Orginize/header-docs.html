@@ -1,0 +1,670 @@
+<!--
+================================================================================
+СТИЛИЗАЦИЯ СТРАНИЦЫ «СОВЕТ ФЕДЕРАЦИИ»
+Дизайн полностью соответствует главной странице https://www.fsaspb.ru/
+================================================================================
+-->
+
+<style>
+/* ========================================
+   ЦВЕТОВАЯ ПАЛИТРА (соответствует главной странице)
+   ======================================== */
+:root {
+    --color-bg: #F7F9FC;
+    --color-surface: #FFFFFF;
+    --color-text: #0B1F3B;
+    --color-muted: #5C6B80;
+    --color-border: #E1E6EF;
+    --color-accent: #D62828;
+    --color-accent-hover: #B01E1E;
+    --color-accent-2: #2F6FED;
+    --color-accent-2-hover: #1A56CC;
+    --color-success: #2E7D32;
+    --color-warning: #B26A00;
+    --color-hero-overlay: rgba(11,31,59,0.55);
+    --color-focus: #2F6FED;
+    --font-family: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --border-radius: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --transition: 0.2s ease;
+}
+
+/* ========================================
+   СБРОС — ПОЛНАЯ ШИРИНА
+   ======================================== */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    overflow-x: hidden;
+}
+
+body, body.k-body {
+    background-color: var(--color-bg) !important;
+    font-family: var(--font-family) !important;
+    color: var(--color-text) !important;
+    line-height: 1.5;
+}
+
+/* Контейнеры на полную ширину */
+.wrap, .wrap.container-fluid, .container-fluid, .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+}
+
+.col-12, .col-md-9, .col-md-3 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* ========================================
+   HERO СЕКЦИЯ (как на главной)
+   ======================================== */
+.page-hero {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    overflow: hidden;
+    width: 100%;
+}
+
+.page-hero__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #1a365d 100%);
+    z-index: 0;
+}
+
+.page-hero__bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.page-hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-hero-overlay);
+}
+
+.page-hero__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+.page-hero__icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.25rem;
+    background: rgba(255,255,255,0.15);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.page-hero__icon svg {
+    width: 40px;
+    height: 40px;
+    color: #fff;
+}
+
+.page-hero__title {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 1rem 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.page-hero__subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,0.9);
+    margin: 0 0 1.5rem 0;
+    line-height: 1.6;
+}
+
+/* Хлебные крошки */
+.page-hero__breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.page-hero__breadcrumb a {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.page-hero__breadcrumb a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.page-hero__breadcrumb .separator {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.875rem;
+}
+
+.page-hero__breadcrumb .current {
+    color: #fff;
+    font-weight: 500;
+}
+
+/* ========================================
+   НАВИГАЦИЯ (шесть кнопок как на главной)
+   ======================================== */
+.page-nav {
+    background: var(--color-bg);
+    padding: 0.75rem 1.5rem;
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.page-nav__list {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text) !important;
+    text-decoration: none !important;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.page-nav__link:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff !important;
+}
+
+.page-nav__link.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff !important;
+}
+
+.page-nav__link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   КОНТЕНТ-ОБЁРТКА
+   ======================================== */
+.page-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* ========================================
+   ВИДЖЕТЫ (карточки)
+   ======================================== */
+.about-agileinfo.widget {
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--shadow-sm) !important;
+    margin-bottom: 1.5rem !important;
+    overflow: hidden;
+    transition: box-shadow var(--transition);
+    width: 100% !important;
+}
+
+.about-agileinfo.widget:hover {
+    box-shadow: var(--shadow-md) !important;
+}
+
+.about-w3grids {
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.about-w3grids > h3 {
+    background: linear-gradient(135deg, var(--color-accent) 0%, #B01E1E 100%) !important;
+    color: #fff !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    font-family: var(--font-family) !important;
+    padding: 1.25rem 1.5rem !important;
+    margin: 0 !important;
+    border-bottom: none !important;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.about-w3grids > h3::before {
+    content: "";
+    width: 4px;
+    height: 28px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.widget-content {
+    padding: 1.5rem !important;
+    background: var(--color-surface);
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ========================================
+   KENDO GRID
+   ======================================== */
+.k-grid {
+    border: none !important;
+    border-radius: var(--border-radius) !important;
+    overflow: hidden;
+    font-family: var(--font-family) !important;
+    width: 100% !important;
+}
+
+.k-grid-header {
+    background: var(--color-bg) !important;
+    border-bottom: 2px solid var(--color-border) !important;
+}
+
+.k-grid-header th.k-header {
+    background: var(--color-bg) !important;
+    color: var(--color-text) !important;
+    font-weight: 600 !important;
+    font-size: 0.9375rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 1.25rem 1.5rem !important;
+    border-color: var(--color-border) !important;
+}
+
+.k-grid-content {
+    background: var(--color-surface) !important;
+}
+
+.k-grid tbody tr {
+    transition: background-color var(--transition);
+}
+
+.k-grid tbody tr:nth-child(even) {
+    background: rgba(247, 249, 252, 0.5) !important;
+}
+
+.k-grid tbody tr:hover {
+    background: rgba(47, 111, 237, 0.08) !important;
+}
+
+.k-grid td {
+    padding: 1.25rem 1.5rem !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-text) !important;
+    font-size: 1rem !important;
+    vertical-align: middle !important;
+}
+
+.k-grid td a {
+    color: var(--color-accent-2) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    transition: color var(--transition);
+}
+
+.k-grid td a:hover {
+    color: var(--color-accent) !important;
+    text-decoration: underline !important;
+}
+
+/* Пагинация */
+.k-pager-wrap,
+.k-grid-pager {
+    background: var(--color-bg) !important;
+    border-top: 1px solid var(--color-border) !important;
+    padding: 1rem 1.5rem !important;
+}
+
+.k-pager-wrap .k-link,
+.k-pager-numbers .k-link {
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--border-radius) !important;
+    color: var(--color-text) !important;
+    margin: 0 0.25rem !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all var(--transition);
+}
+
+.k-pager-wrap .k-link:hover,
+.k-pager-numbers .k-link:hover {
+    background: var(--color-accent-2) !important;
+    border-color: var(--color-accent-2) !important;
+    color: #fff !important;
+}
+
+.k-pager-wrap .k-state-selected,
+.k-pager-numbers .k-state-selected {
+    background: var(--color-accent) !important;
+    border-color: var(--color-accent) !important;
+    color: #fff !important;
+}
+
+/* ========================================
+   ТАБЛИЦА ЗАЯВОК
+   ======================================== */
+.wdg-apps .table {
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100% !important;
+}
+
+.wdg-apps .table thead th {
+    background: var(--color-bg) !important;
+    color: var(--color-muted) !important;
+    font-weight: 600 !important;
+    font-size: 0.8125rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem !important;
+    border-bottom: 2px solid var(--color-border) !important;
+}
+
+.wdg-apps .table tbody tr {
+    transition: background-color var(--transition);
+}
+
+.wdg-apps .table tbody tr:hover {
+    background: rgba(47, 111, 237, 0.05);
+}
+
+.wdg-apps .table td {
+    padding: 1rem 1.25rem !important;
+    border-color: var(--color-border) !important;
+    vertical-align: middle !important;
+}
+
+.wdg-apps .apps-title {
+    color: var(--color-text) !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    text-decoration: none !important;
+}
+
+.wdg-apps .apps-title:hover {
+    color: var(--color-accent) !important;
+}
+
+.wdg-apps .btn-success,
+.btn.btn-success {
+    background: linear-gradient(135deg, var(--color-success) 0%, #1B5E20 100%) !important;
+    border: none !important;
+    border-radius: var(--border-radius) !important;
+    padding: 0.625rem 1.25rem !important;
+    font-weight: 600 !important;
+    color: #fff !important;
+    transition: all var(--transition);
+    box-shadow: 0 2px 4px rgba(46, 125, 50, 0.3);
+}
+
+.wdg-apps .btn-success:hover,
+.btn.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(46, 125, 50, 0.4);
+}
+
+/* ========================================
+   LAYOUT — ГИБКИЕ КОЛОНКИ
+   ======================================== */
+@media (min-width: 992px) {
+    .col-md-9 {
+        flex: 0 0 70% !important;
+        max-width: 70% !important;
+        padding-right: 1rem !important;
+    }
+    
+    .col-md-3 {
+        flex: 0 0 30% !important;
+        max-width: 30% !important;
+        padding-left: 1rem !important;
+    }
+}
+
+/* ========================================
+   АДАПТИВНОСТЬ
+   ======================================== */
+@media (max-width: 768px) {
+    .page-hero {
+        min-height: 280px;
+        padding: 2rem 1rem;
+    }
+    
+    .page-hero__icon {
+        width: 56px;
+        height: 56px;
+    }
+    
+    .page-hero__icon svg {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .page-nav {
+        padding: 0.75rem 1rem;
+    }
+    
+    .page-nav__link {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .page-content {
+        padding: 1.5rem 1rem;
+    }
+    
+    .col-md-9,
+    .col-md-3 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    .k-grid td,
+    .k-grid-header th.k-header {
+        padding: 0.875rem 1rem !important;
+        font-size: 0.875rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-nav__list {
+        flex-direction: column;
+    }
+    
+    .page-nav__link {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
+}
+
+/* Фокус для доступности */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-focus) !important;
+    outline-offset: 2px !important;
+}
+</style>
+
+<!-- ========================================
+     HERO СЕКЦИЯ — СОВЕТ ФЕДЕРАЦИИ
+     ======================================== -->
+<section class="page-hero" aria-labelledby="pageTitle">
+    <div class="page-hero__bg"></div>
+    <div class="page-hero__content">
+        <!-- ИКОНКА: Люди/Группа (для Совета Федерации) -->
+        <div class="page-hero__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+        </div>
+        <!-- ЗАГОЛОВОК -->
+        <h1 class="page-hero__title" id="pageTitle">Документы</h1>
+        <!-- ПОДЗАГОЛОВОК -->
+        <p class="page-hero__subtitle">Устав, регистрационные документы, приказы и официальные распоряжения</p>
+        <!-- ХЛЕБНЫЕ КРОШКИ -->
+        <nav class="page-hero__breadcrumb" aria-label="Хлебные крошки">
+            <a href="https://www.fsaspb.ru/">Главная</a>
+            <span class="separator">→</span>
+            <span class="current">Документы</span>
+        </nav>
+    </div>
+</section>
+
+<!-- ========================================
+     НАВИГАЦИЯ (шесть основных разделов)
+     ======================================== -->
+<nav class="page-nav" aria-label="Основная навигация">
+    <ul class="page-nav__list">
+        <!-- Документы -- АКТИВНЫЙ -->
+        <li>
+            <a href="https://fsaspb.lsport.net/Page/e8463122-2db6-4e12-ae1b-a6f2b2ec1b62" class="page-nav__link active" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                Документы
+            </a>
+        </li>
+        <!-- Правила -->
+        <li>
+            <a href="https://fsaspb.lsport.net/Page/2ec2e37b-427b-4ad0-9aea-08c0a299ac84" class="page-nav__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                Правила
+            </a>
+        </li>
+        <!-- Антидопинг -->
+        <li>
+            <a href="https://fsaspb.lsport.net/Page/5bb6327b-9eef-4098-a89d-595ab9b136c6" class="page-nav__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Антидопинг
+            </a>
+        </li>
+        <!-- Совет Федерации -->
+        <li>
+            <a href="https://fsaspb.lsport.net/Page/6ebe8784-d4f9-4948-90b0-74a56004cc34" class="page-nav__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Совет Федерации
+            </a>
+        </li>
+        <!-- Календарь -->
+        <li>
+            <a href="https://fsaspb.lsport.net//Page/7100125f-d340-4ba9-a116-1c6090d70ac2" class="page-nav__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Календарь
+            </a>
+        </li>
+        <!-- Клубы -->
+        <li>
+            <a href="https://fsaspb.lsport.net/Page/668a0a2e-3862-4197-87b7-50e930e2e583" class="page-nav__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Клубы
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- ========================================
+     ОБЁРТКА КОНТЕНТА
+     ======================================== -->
+<div class="page-content">
+<!--
+================================================================================
+КОНЕЦ СТИЛИЗАЦИИ — НИЖЕ БУДЕТ КОНТЕНТ ПЛАГИНОВ LSPORT
+================================================================================
+-->
+</div>

@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<!--
+================================================================================
+НАСТРАИВАЕМЫЕ ЭЛЕМЕНТЫ (для персонализации)
+================================================================================
+
+ЦВЕТОВАЯ ПАЛИТРА (CSS-переменные в :root):
+──────────────────────────────────────────
+--color-bg              : #F7F9FC   — Фон страницы (светлый), используется для <body>, секций
+--color-surface         : #FFFFFF   — Карточки, панели, header, footer
+--color-text            : #0B1F3B   — Основной текст (заголовки, абзацы)
+--color-muted           : #5C6B80   — Вторичный текст, иконки, подписи
+--color-border          : #E1E6EF   — Границы, разделители, обводки карточек
+--color-accent          : #D62828   — Акцентный цвет (CTA-кнопки, важные ссылки, «официальный» красный)
+--color-accent-hover    : #B01E1E   — Hover-состояние акцентного цвета
+--color-accent-2        : #2F6FED   — Вторичный акцент (синий), ссылки, иконки соцсетей
+--color-accent-2-hover  : #1A56CC   — Hover-состояние синего акцента
+--color-success         : #2E7D32   — Успех, подтверждение
+--color-warning         : #B26A00   — Предупреждение, срочно
+--color-hero-overlay    : rgba(11,31,59,0.55) — Градиент поверх hero-изображения
+--color-focus           : #2F6FED   — Цвет обводки :focus-visible
+
+ВЫСОКОКОНТРАСТНАЯ ПАЛИТРА (режим доступности):
+──────────────────────────────────────────
+--hc-bg                 : #000000   — Фон (чёрный)
+--hc-surface            : #1A1A1A   — Карточки
+--hc-text               : #FFFFFF   — Основной текст (белый)
+--hc-muted              : #CCCCCC   — Вторичный текст
+--hc-border             : #FFFFFF   — Границы
+--hc-accent             : #FFDD00   — Акцент (жёлтый)
+--hc-link               : #00FFFF   — Ссылки (голубой)
+--hc-focus              : #FFDD00   — Обводка фокуса
+
+ИЗОБРАЖЕНИЯ И ЛОГОТИПЫ (замените пути на свои):
+──────────────────────────────────────────
+images.LOGO_LIGHT_URL   : "logo-light.png"  — Логотип для светлого фона (header)
+images.LOGO_DARK_URL    : "logo-dark.png"   — Логотип для тёмного фона (hero, footer)
+images.HERO_IMAGE_URL   : "hero-bg.jpg"     — Фоновое изображение hero-секции
+images.HERO_VIDEO_URL   : "hero-video.mp4"  — Видео для hero (если enableVideoHero=true)
+images.HERO_VIDEO_POSTER: "hero-poster.jpg" — Постер для видео
+images.PARTNER_LOGOS    : [                 — Логотипы партнёров (массив объектов)
+  { src: "partner1.png", alt: "Партнёр 1" },
+  { src: "partner2.png", alt: "Партнёр 2" },
+  { src: "partner3.png", alt: "Партнёр 3" }
+]
+
+ССЫЛКИ НАВИГАЦИИ (шесть основных кнопок):
+──────────────────────────────────────────
+links.DOCUMENTS_URL     : "documents.html"  — Страница «Документы»
+links.RULES_URL         : "rules.html"      — Страница «Правила»
+links.ANTIDOPING_URL    : "antidoping.html" — Страница «Антидопинг»
+links.COUNCIL_URL       : "council.html"    — Страница «Совет Федерации»
+links.CALENDAR_URL      : "calendar.html"   — Страница «Календарь»
+links.CLUBS_URL         : "clubs.html"      — Страница «Клубы»
+links.FEEDBACK_URL      : "#feedback"       — Форма обратной связи (Yandex Forms и т.п.)
+links.PRIVACY_URL       : "privacy.html"    — Политика обработки персональных данных
+
+СОЦИАЛЬНЫЕ СЕТИ:
+──────────────────────────────────────────
+social.VK_URL           : "https://vk.com/spbacro"
+social.TG_URL           : "https://t.me/spbacro"
+social.YOUTUBE_URL      : "https://youtube.com/@spbacro"
+
+КОНТАКТНЫЕ ДАННЫЕ:
+──────────────────────────────────────────
+contacts.ADDRESS        : "г. Санкт-Петербург, ул. Примерная, д. 1"
+contacts.EMAIL          : "info@spbacro.ru"
+contacts.PHONE          : "+7 (812) 000-00-00"
+contacts.INN            : "0000000000"
+contacts.OGRN           : "0000000000000"
+
+SEO И МЕТАДАННЫЕ:
+──────────────────────────────────────────
+seo.TITLE               : "Федерация спортивной акробатики Санкт-Петербурга"
+seo.DESCRIPTION         : "Официальный сайт Федерации спортивной акробатики..."
+seo.OG_IMAGE            : "og-image.jpg"
+seo.SITE_URL            : "https://spbacro.ru"
+
+АНАЛИТИКА:
+──────────────────────────────────────────
+metrika.METRIKA_ID      : ""  — ID счётчика Яндекс.Метрики (если пусто — скрипт не вставляется)
+
+НАСТРОЙКИ ДОСТУПНОСТИ:
+──────────────────────────────────────────
+accessibility.enableAccessibilityBar : true   — Показывать панель доступности
+accessibility.defaultFontSize        : 16     — Размер шрифта по умолчанию (px)
+accessibility.disableAnimations      : false  — Отключить анимации по умолчанию
+
+НАСТРОЙКИ HERO:
+──────────────────────────────────────────
+hero.enableVideoHero    : false — Использовать видео вместо изображения
+hero.SLOGAN             : "Развиваем спортивную акробатику в Санкт-Петербурге с 1939 года"
+hero.CTA_PRIMARY_TEXT   : "Связаться"
+hero.CTA_SECONDARY_TEXT : "Календарь событий"
+
+================================================================================
+-->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO: Замените на актуальные данные из CONFIG.seo -->
+    <title>Федерация спортивной акробатики Санкт-Петербурга</title>
+    <meta name="description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга. Документы, правила, календарь соревнований, информация о клубах.">
+    <meta name="keywords" content="спортивная акробатика, Санкт-Петербург, федерация, соревнования, клубы">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Федерация спортивной акробатики Санкт-Петербурга">
+    <meta property="og:description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга">
+    <meta property="og:image" content="og-image.jpg">
+    <meta property="og:url" content="https://spbacro.ru">
+    <meta property="og:locale" content="ru_RU">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Федерация спортивной акробатики Санкт-Петербурга">
+    <meta name="twitter:description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга">
+    <meta name="twitter:image" content="og-image.jpg">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SportsOrganization",
+        "name": "Федерация спортивной акробатики Санкт-Петербурга",
+        "alternateName": "ФСАСПБ",
+        "url": "https://spbacro.ru",
+        "logo": "https://spbacro.ru/logo-light.png",
+        "description": "Региональная общественная организация, развивающая спортивную акробатику в Санкт-Петербурге",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Санкт-Петербург",
+            "streetAddress": "ул. Примерная, д. 1",
+            "addressCountry": "RU"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+7-812-000-00-00",
+            "email": "info@spbacro.ru",
+            "contactType": "customer service",
+            "availableLanguage": "Russian"
+        },
+        "sameAs": [
+            "https://vk.com/spbacro",
+            "https://t.me/spbacro",
+            "https://youtube.com/@spbacro"
+        ]
+    }
+    </script>
+    
+    <style>
+        /* ========================================
+           ЦВЕТОВАЯ ПАЛИТРА (CSS-переменные)
+           ======================================== */
+        :root {
+            /* Основная палитра */
+            --color-bg: #F7F9FC;              /* Фон страницы (светлый) */
+            --color-surface: #FFFFFF;          /* Карточки, панели, header */
+            --color-text: #0B1F3B;             /* Основной текст */
+            --color-muted: #5C6B80;            /* Вторичный текст, иконки */
+            --color-border: #E1E6EF;           /* Границы, разделители */
+            --color-accent: #D62828;           /* Акцент/CTA (красный) */
+            --color-accent-hover: #B01E1E;     /* Hover для акцента */
+            --color-accent-2: #2F6FED;         /* Вторичный акцент (синий) */
+            --color-accent-2-hover: #1A56CC;   /* Hover для синего */
+            --color-success: #2E7D32;          /* Успех */
+            --color-warning: #B26A00;          /* Предупреждение */
+            --color-hero-overlay: rgba(11,31,59,0.55); /* Overlay hero */
+            --color-focus: #2F6FED;            /* Обводка :focus-visible */
+            
+            /* Высококонтрастная палитра (для режима доступности) */
+            --hc-bg: #000000;
+            --hc-surface: #1A1A1A;
+            --hc-text: #FFFFFF;
+            --hc-muted: #CCCCCC;
+            --hc-border: #FFFFFF;
+            --hc-accent: #FFDD00;
+            --hc-link: #00FFFF;
+            --hc-focus: #FFDD00;
+            
+            /* Типографика */
+            --font-family: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", Arial, sans-serif;
+            --font-size-base: 16px;
+            --line-height: 1.5;
+            
+            /* Размеры */
+            --header-height: 140px;
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --shadow-glow: 0 0 40px rgba(47, 111, 237, 0.15);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-blur: 12px;
+            
+            /* Modern gradients */
+            --gradient-hero: linear-gradient(135deg, #1a365d 0%, #2c5282 30%, #4c51bf 70%, #553c9a 100%);
+            --gradient-accent: linear-gradient(135deg, #D62828 0%, #f72585 100%);
+            --gradient-card: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(47, 111, 237, 0.03) 100%);
+        }
+        
+        /* ========================================
+           ВЫСОКОКОНТРАСТНЫЙ РЕЖИМ
+           ======================================== */
+        [data-hc="true"] {
+            --color-bg: var(--hc-bg);
+            --color-surface: var(--hc-surface);
+            --color-text: var(--hc-text);
+            --color-muted: var(--hc-muted);
+            --color-border: var(--hc-border);
+            --color-accent: var(--hc-accent);
+            --color-accent-hover: var(--hc-accent);
+            --color-accent-2: var(--hc-link);
+            --color-accent-2-hover: var(--hc-link);
+            --color-focus: var(--hc-focus);
+        }
+        
+        /* ========================================
+           РЕЖИМ БЕЗ ИЗОБРАЖЕНИЙ
+           ======================================== */
+        [data-img-off="true"] img,
+        [data-img-off="true"] .hero__bg,
+        [data-img-off="true"] .hero__video {
+            display: none !important;
+        }
+        
+        /* ========================================
+           ПОДЧЁРКИВАНИЕ ССЫЛОК
+           ======================================== */
+        [data-ulinks="true"] a {
+            text-decoration: underline !important;
+        }
+        
+        /* ========================================
+           ОТКЛЮЧЕНИЕ АНИМАЦИЙ
+           ======================================== */
+        [data-no-motion="true"] *,
+        [data-no-motion="true"] *::before,
+        [data-no-motion="true"] *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* ========================================
+           СБРОС И БАЗОВЫЕ СТИЛИ
+           ======================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            font-size: var(--font-size-base);
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            font-size: 1rem;
+            line-height: var(--line-height);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        a {
+            color: var(--color-accent-2);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        
+        a:hover {
+            color: var(--color-accent-2-hover);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Фокус для доступности */
+        :focus-visible {
+            outline: 3px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+        
+        :focus:not(:focus-visible) {
+            outline: none;
+        }
+        
+        /* ========================================
+           ПАНЕЛЬ ДОСТУПНОСТИ
+           ======================================== */
+        .a11y-bar {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .a11y-bar__label {
+            font-size: 0.875rem;
+            color: var(--color-muted);
+            margin-right: auto;
+        }
+        
+        .a11y-btn {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+        
+        .a11y-btn:hover {
+            background: var(--color-border);
+        }
+        
+        .a11y-btn[aria-pressed="true"] {
+            background: var(--color-accent-2);
+            color: #fff;
+            border-color: var(--color-accent-2);
+        }
+        
+        /* ========================================
+           HEADER
+           ======================================== */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            box-shadow: var(--shadow-sm), 0 1px 0 var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .header__brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* ИЗОБРАЖЕНИЕ: Логотип в header (замените src на свой) */
+        .header__logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: var(--color-border);
+            border-radius: 4px;
+        }
+        
+        .header__title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.3;
+        }
+        
+        .header__actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .header__search {
+            position: relative;
+        }
+        
+        .header__search-input {
+            font-family: inherit;
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+            padding-left: 2.25rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            background: var(--color-bg);
+            color: var(--color-text);
+            width: 200px;
+            transition: all var(--transition);
+        }
+        
+        .header__search-input:focus {
+            border-color: var(--color-accent-2);
+            background: var(--color-surface);
+        }
+        
+        .header__search-input::placeholder {
+            color: var(--color-muted);
+        }
+        
+        .header__search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--color-muted);
+            pointer-events: none;
+        }
+        
+        .header__socials {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            color: var(--color-muted);
+            transition: all var(--transition);
+            border: 1px solid var(--color-border);
+        }
+        
+        .social-link:hover {
+            background: var(--color-accent-2);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(47, 111, 237, 0.3);
+            border-color: transparent;
+        }
+        
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        /* Навигация */
+        .header__nav {
+            background: var(--color-bg);
+            padding: 0.75rem 1.5rem;
+        }
+        
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+            transition: all var(--transition);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity var(--transition);
+            z-index: -1;
+        }
+        
+        .nav-link:hover {
+            border-color: var(--color-accent);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 40, 40, 0.2);
+        }
+        
+        .nav-link:hover::before {
+            opacity: 1;
+        }
+        
+        .nav-link:focus-visible {
+            border-color: var(--color-accent);
+            color: #fff;
+        }
+        
+        .nav-link:focus-visible::before {
+            opacity: 1;
+        }
+        
+        .nav-link svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        
+        /* ========================================
+           HERO СЕКЦИЯ
+           ======================================== */
+        .hero {
+            position: relative;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1.5rem;
+            overflow: hidden;
+        }
+        
+        /* ИЗОБРАЖЕНИЕ: Фон hero с анимированным градиентом */
+        .hero__bg {
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-hero);
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .hero__bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(214, 40, 40, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(47, 111, 237, 0.2) 0%, transparent 50%);
+            z-index: 1;
+        }
+        
+        .hero__bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--color-hero-overlay);
+            z-index: 2;
+        }
+        
+        .hero__video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        
+        .hero__content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero__title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            letter-spacing: -0.02em;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+        
+        .hero__subtitle {
+            font-size: clamp(1.0625rem, 2.5vw, 1.375rem);
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero__cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .btn--primary {
+            background: var(--gradient-accent);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(214, 40, 40, 0.3);
+        }
+        
+        .btn--primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 40, 40, 0.4);
+            color: #fff;
+        }
+        
+        .btn--secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn--secondary:hover {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--color-text);
+            transform: translateY(-2px);
+        }
+        
+        /* ========================================
+           QUICK ACTIONS (Быстрые действия)
+           ======================================== */
+        .quick-actions {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(180deg, var(--color-bg) 0%, rgba(47, 111, 237, 0.03) 100%);
+            position: relative;
+        }
+        
+        .quick-actions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+        
+        .quick-actions__title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            color: var(--color-text);
+            letter-spacing: -0.02em;
+        }
+        
+        .quick-actions__subtitle {
+            text-align: center;
+            color: var(--color-muted);
+            margin-bottom: 3rem;
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .quick-actions__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .action-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2.25rem 1.75rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            text-decoration: none;
+            color: var(--color-text);
+            transition: all var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardFadeIn 0.6s ease-out forwards;
+        }
+        
+        .action-card:nth-child(1) { animation-delay: 0.1s; }
+        .action-card:nth-child(2) { animation-delay: 0.2s; }
+        .action-card:nth-child(3) { animation-delay: 0.3s; }
+        .action-card:nth-child(4) { animation-delay: 0.4s; }
+        .action-card:nth-child(5) { animation-delay: 0.5s; }
+        .action-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
+        }
+        
+        .action-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            border-color: rgba(214, 40, 40, 0.3);
+        }
+        
+        .action-card:focus-visible {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .action-card__icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(214, 40, 40, 0.1) 0%, rgba(47, 111, 237, 0.1) 100%);
+            border-radius: 16px;
+            margin-bottom: 1.25rem;
+            color: var(--color-accent);
+            transition: all var(--transition);
+        }
+        
+        .action-card:hover .action-card__icon {
+            background: var(--gradient-accent);
+            color: #fff;
+            transform: scale(1.1);
+        }
+        
+        .action-card__icon svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .action-card__title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .action-card__desc {
+            font-size: 0.9375rem;
+            color: var(--color-muted);
+            line-height: 1.5;
+        }
+        
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            margin-top: auto;
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .footer__main {
+            padding: 2.5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer__top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer__brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* ИЗОБРАЖЕНИЕ: Логотип в footer (замените src) */
+        .footer__logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: var(--color-border);
+            border-radius: 4px;
+        }
+        
+        .footer__title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            max-width: 250px;
+        }
+        
+        .footer__contacts {
+            font-size: 0.9375rem;
+            color: var(--color-muted);
+            line-height: 1.7;
+        }
+        
+        .footer__contacts a {
+            color: var(--color-accent-2);
+        }
+        
+        .footer__links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer__links a {
+            font-size: 0.9375rem;
+            color: var(--color-muted);
+        }
+        
+        .footer__links a:hover {
+            color: var(--color-accent-2);
+        }
+        
+        /* Партнёры */
+        .footer__partners {
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .footer__partners-title {
+            font-size: 0.875rem;
+            color: var(--color-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .footer__partners-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        /* ИЗОБРАЖЕНИЕ: Логотипы партнёров (замените src) */
+        .partner-logo {
+            height: 40px;
+            width: auto;
+            opacity: 0.6;
+            transition: opacity var(--transition);
+            background: var(--color-border);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .partner-logo:hover {
+            opacity: 1;
+        }
+        
+        /* Подвал */
+        .footer__bottom {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--color-muted);
+        }
+        
+        .footer__legal {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer__copy {
+            opacity: 0.8;
+        }
+        
+        /* ========================================
+           АДАПТИВНОСТЬ
+           ======================================== */
+        @media (max-width: 768px) {
+            .header__top {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header__actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header__search-input {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .nav-list {
+                justify-content: center;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+            
+            .hero {
+                min-height: 350px;
+                padding: 2rem 1rem;
+            }
+            
+            .quick-actions {
+                padding: 2.5rem 1rem;
+            }
+            
+            .quick-actions__grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer__top {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .footer__brand {
+                flex-direction: column;
+            }
+            
+            .a11y-bar {
+                justify-content: center;
+            }
+            
+            .a11y-bar__label {
+                width: 100%;
+                text-align: center;
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+        
+        /* Скрыть визуально, но доступно для screen readers */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         КОНФИГУРАЦИЯ (JavaScript)
+         ======================================== -->
+    <script>
+        // Объект конфигурации — настройте все значения здесь
+        const CONFIG = {
+            // Информация об организации
+            org: {
+                name: "Федерация спортивной акробатики Санкт‑Петербурга",
+                shortName: "ФСАСПБ"
+            },
+            
+            // Изображения (замените пути на актуальные)
+            images: {
+                LOGO_LIGHT_URL: "logo-light.png",    // Логотип для светлого фона
+                LOGO_DARK_URL: "logo-dark.png",      // Логотип для тёмного фона
+                HERO_IMAGE_URL: "hero-bg.jpg",       // Фон hero-секции
+                HERO_VIDEO_URL: "hero-video.mp4",    // Видео для hero
+                HERO_VIDEO_POSTER: "hero-poster.jpg", // Постер видео
+                PARTNER_LOGOS: [
+                    { src: "partner1.png", alt: "Комитет по физической культуре и спорту" },
+                    { src: "partner2.png", alt: "Министерство спорта России" },
+                    { src: "partner3.png", alt: "Федерация акробатики России" }
+                ]
+            },
+            
+            // Ссылки навигации (шесть основных кнопок)
+            links: {
+                DOCUMENTS_URL: "https://fsaspb.lsport.net/Page/e8463122-2db6-4e12-ae1b-a6f2b2ec1b62",     // Документы
+                RULES_URL: "https://fsaspb.lsport.net/Page/2ec2e37b-427b-4ad0-9aea-08c0a299ac84",             // Правила
+                ANTIDOPING_URL: "https://fsaspb.lsport.net/Page/5bb6327b-9eef-4098-a89d-595ab9b136c6",   // Антидопинг
+                COUNCIL_URL: "https://fsaspb.lsport.net/Page/6ebe8784-d4f9-4948-90b0-74a56004cc34",         // Совет Федерации
+                CALENDAR_URL: "https://fsaspb.lsport.net/Page/7100125f-d340-4ba9-a116-1c6090d70ac2",       // Календарь
+                CLUBS_URL: "https://fsaspb.lsport.net/Page/668a0a2e-3862-4197-87b7-50e930e2e583",             // Клубы
+                FEEDBACK_URL: "#feedback",           // Обратная связь
+                PRIVACY_URL: "privacy.html"          // Политика ПДн
+            },
+            
+            // Социальные сети
+            social: {
+                VK_URL: "https://vk.com/fsaspb",
+                TG_URL: "https://t.me/fsaspb",
+                YOUTUBE_URL: "https://youtube.com/@fsaspb"
+            },
+            
+            // Контактные данные
+            contacts: {
+                ADDRESS: "195269, г. Санкт-Петербург, ул. Учительская, д. 19, к. 2, кв. 1",
+                EMAIL: "info@fsaspb.ru",
+                PHONE: "+7 (911) 260-46-10 , +7 (911) 224-78-17",
+                INN: "7804290990",
+                OGRN: "1137800011282"
+            },
+            
+            // SEO
+            seo: {
+                TITLE: "Федерация спортивной акробатики Санкт-Петербурга",
+                DESCRIPTION: "Официальный сайт Федерации спортивной акробатики Санкт-Петербурга",
+                OG_IMAGE: "og-image.jpg",
+                SITE_URL: "https://fsaspb.ru"
+            },
+            
+            // Яндекс.Метрика (оставьте пустым, если не нужно)
+            metrika: {
+                METRIKA_ID: ""
+            },
+            
+            // Настройки доступности
+            accessibility: {
+                enableAccessibilityBar: true,
+                defaultFontSize: 16,
+                disableAnimations: false
+            },
+            
+            // Настройки Hero
+            hero: {
+                enableVideoHero: false,
+                SLOGAN: "Развиваем спортивную акробатику в Санкт-Петербурге с 2011 года",
+                CTA_PRIMARY_TEXT: "Связаться",
+                CTA_SECONDARY_TEXT: "Календарь событий"
+            }
+        };
+        
+        // Данные для карточек быстрых действий
+        const QUICK_ACTIONS_DATA = [
+            {
+                id: "documents",
+                href: CONFIG.links.DOCUMENTS_URL || "#",
+                title: "Документы",
+                desc: "Устав, регистрационные документы, приказы и официальные распоряжения",
+                icon: "documents"
+            },
+            {
+                id: "rules",
+                href: CONFIG.links.RULES_URL || "#",
+                title: "Правила",
+                desc: "Правила вида спорта, нормы и требования к разрядам",
+                icon: "rules"
+            },
+            {
+                id: "antidoping",
+                href: CONFIG.links.ANTIDOPING_URL || "#",
+                title: "Антидопинг",
+                desc: "Правила WADA, материалы РУСАДА, запрещённый список",
+                icon: "antidoping"
+            },
+            {
+                id: "council",
+                href: CONFIG.links.COUNCIL_URL || "#",
+                title: "Совет Федерации",
+                desc: "Руководство, структура, комитеты и контактная информация",
+                icon: "council"
+            },
+            {
+                id: "calendar",
+                href: CONFIG.links.CALENDAR_URL || "#",
+                title: "Календарь",
+                desc: "Расписание соревнований, мероприятий и учебно-тренировочных сборов",
+                icon: "calendar"
+            },
+            {
+                id: "clubs",
+                href: CONFIG.links.CLUBS_URL || "#",
+                title: "Клубы",
+                desc: "Спортивные школы и клубы, аффилированные с Федерацией",
+                icon: "clubs"
+            }
+        ];
+    </script>
+    
+    <!-- ПАНЕЛЬ ДОСТУПНОСТИ (если включена) -->
+    <div class="a11y-bar" id="a11yBar" role="toolbar" aria-label="Панель специальных возможностей">
+        <span class="a11y-bar__label">Версия для слабовидящих:</span>
+        <button type="button" class="a11y-btn" id="fontIncrease" aria-label="Увеличить размер шрифта">A+</button>
+        <button type="button" class="a11y-btn" id="fontDecrease" aria-label="Уменьшить размер шрифта">A−</button>
+        <button type="button" class="a11y-btn" id="hcToggle" aria-pressed="false" aria-label="Высокая контрастность">Контраст</button>
+        <button type="button" class="a11y-btn" id="imgToggle" aria-pressed="false" aria-label="Отключить изображения">Без картинок</button>
+        <button type="button" class="a11y-btn" id="ulinksToggle" aria-pressed="false" aria-label="Подчеркнуть ссылки">Подчеркнуть ссылки</button>
+    </div>
+    
+    <!-- HEADER -->
+    <header class="header" role="banner">
+        <div class="header__top">
+            <div class="header__brand">
+                <!-- ИЗОБРАЖЕНИЕ: Логотип header (замените src) -->
+                <img src="logo-light.png" alt="Логотип Федерации спортивной акробатики Санкт-Петербурга" class="header__logo" id="headerLogo">
+                <span class="header__title" id="headerTitle">Федерация спортивной акробатики Санкт‑Петербурга</span>
+            </div>
+            
+            <div class="header__actions">
+                <div class="header__search">
+                    <svg class="header__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="search" class="header__search-input" placeholder="Поиск по сайту..." aria-label="Поиск по сайту">
+                </div>
+                
+                <div class="header__socials">
+                    <!-- ВКонтакте -->
+                    <a href="https://vk.com/spbacro" class="social-link" id="socialVK" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.596-.19 1.365 1.26 2.179 1.818.615.422 1.084.33 1.084.33l2.178-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.463-3.248.999-1.332 1.398-2.146 1.273-2.496-.119-.332-.855-.245-.855-.245l-2.45.015s-.182-.025-.316.056c-.133.079-.218.264-.218.264s-.392 1.044-.915 1.932c-1.104 1.874-1.544 1.972-1.725 1.856-.42-.27-.315-1.085-.315-1.664 0-1.808.274-2.562-.535-2.757-.268-.065-.466-.107-1.153-.114-.881-.009-1.627.003-2.05.21-.281.138-.497.444-.365.462.163.022.534.1.73.366.254.343.245 1.115.245 1.115s.146 2.13-.34 2.394c-.333.182-.79-.189-1.77-1.887-.5-.868-.879-1.83-.879-1.83s-.073-.18-.203-.277c-.158-.117-.378-.155-.378-.155l-2.327.015s-.349.01-.477.161c-.114.135-.009.414-.009.414s1.839 4.302 3.921 6.468c1.908 1.986 4.075 1.854 4.075 1.854h.982z"/>
+                        </svg>
+                    </a>
+                    <!-- Telegram -->
+                    <a href="https://t.me/spbacro" class="social-link" id="socialTG" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="https://youtube.com/@spbacro" class="social-link" id="socialYT" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Навигация с шестью кнопками -->
+        <nav class="header__nav" role="navigation" aria-label="Основная навигация">
+            <ul class="nav-list" id="navList">
+                <li>
+                    <a href="https://fsaspb.lsport.net/Page/e8463122-2db6-4e12-ae1b-a6f2b2ec1b62" class="nav-link" id="navDocuments" aria-label="Документы">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Документы
+                    </a>
+                </li>
+                <li>
+                    <a href="https://fsaspb.lsport.net/Page/2ec2e37b-427b-4ad0-9aea-08c0a299ac84" class="nav-link" id="navRules" aria-label="Правила">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        Правила
+                    </a>
+                </li>
+                <li>
+                    <a href="https://fsaspb.lsport.net/Page/5bb6327b-9eef-4098-a89d-595ab9b136c6" class="nav-link" id="navAntidoping" aria-label="Антидопинг">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                        Антидопинг
+                    </a>
+                </li>
+                <li>
+                    <a href="https://fsaspb.lsport.net/Page/6ebe8784-d4f9-4948-90b0-74a56004cc34" class="nav-link" id="navCouncil" aria-label="Совет Федерации">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        Совет Федерации
+                    </a>
+                </li>
+                <li>
+                    <a href="https://fsaspb.lsport.net/Page/7100125f-d340-4ba9-a116-1c6090d70ac2" class="nav-link" id="navCalendar" aria-label="Календарь">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Календарь
+                    </a>
+                </li>
+                <li>
+                    <a href="https://fsaspb.lsport.net/Page/668a0a2e-3862-4197-87b7-50e930e2e583" class="nav-link" id="navClubs" aria-label="Клубы">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Клубы
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- MAIN -->
+    <main role="main">
+        <!-- HERO СЕКЦИЯ -->
+        <section class="hero" aria-labelledby="heroTitle">
+            <!-- ИЗОБРАЖЕНИЕ: Фон hero (стиль background-image применяется через JS) -->
+            <div class="hero__bg" id="heroBg" role="img" aria-label="Спортивные акробаты выполняют элемент"></div>
+            
+            <!-- Видео (если enableVideoHero=true) -->
+            <!-- <video class="hero__video" id="heroVideo" autoplay muted loop playsinline poster="hero-poster.jpg">
+                <source src="hero-video.mp4" type="video/mp4">
+            </video> -->
+            
+            <div class="hero__content">
+                <h1 class="hero__title" id="heroTitle">Федерация спортивной акробатики Санкт‑Петербурга</h1>
+                <p class="hero__subtitle" id="heroSubtitle">Развиваем спортивную акробатику в Санкт-Петербурге с 1939 года</p>
+                <div class="hero__cta">
+                    <a href="#feedback" class="btn btn--primary" id="ctaPrimary">Связаться</a>
+                    <a href="https://fsaspb.lsport.net/Page/7100125f-d340-4ba9-a116-1c6090d70ac2" class="btn btn--secondary" id="ctaSecondary">Календарь событий</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- БЫСТРЫЕ ДЕЙСТВИЯ (Quick Actions) -->
+        <section class="quick-actions" aria-labelledby="quickActionsTitle">
+            <h2 class="quick-actions__title" id="quickActionsTitle">Разделы сайта</h2>
+            <p class="quick-actions__subtitle">Выберите интересующий вас раздел для получения информации</p>
+            
+            <div class="quick-actions__grid" id="quickActionsGrid">
+                <!-- Документы -->
+                <a href="https://fsaspb.lsport.net/Page/e8463122-2db6-4e12-ae1b-a6f2b2ec1b62" class="action-card" id="cardDocuments" aria-label="Документы — Устав, регистрационные документы, приказы и официальные распоряжения">
+                    <div class="action-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="action-card__title">Документы</h3>
+                    <p class="action-card__desc">Устав, регистрационные документы, приказы и официальные распоряжения</p>
+                </a>
+                
+                <!-- Правила -->
+                <a href="https://fsaspb.lsport.net/Page/2ec2e37b-427b-4ad0-9aea-08c0a299ac84" class="action-card" id="cardRules" aria-label="Правила — Правила вида спорта, нормы и требования к разрядам">
+                    <div class="action-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="action-card__title">Правила</h3>
+                    <p class="action-card__desc">Правила вида спорта, нормы и требования к разрядам</p>
+                </a>
+                
+                <!-- Антидопинг -->
+                <a href="https://fsaspb.lsport.net/Page/5bb6327b-9eef-4098-a89d-595ab9b136c6" class="action-card" id="cardAntidoping" aria-label="Антидопинг — Правила WADA, материалы РУСАДА, запрещённый список">
+                    <div class="action-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="action-card__title">Антидопинг</h3>
+                    <p class="action-card__desc">Правила WADA, материалы РУСАДА, запрещённый список</p>
+                </a>
+                
+                <!-- Совет Федерации -->
+                <a href="https://fsaspb.lsport.net/Page/6ebe8784-d4f9-4948-90b0-74a56004cc34" class="action-card" id="cardCouncil" aria-label="Совет Федерации — Руководство, структура, комитеты и контактная информация">
+                    <div class="action-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="action-card__title">Совет Федерации</h3>
+                    <p class="action-card__desc">Руководство, структура, комитеты и контактная информация</p>
+                </a>
+                
+                <!-- Календарь -->
+                <a href="https://fsaspb.lsport.net/Page/7100125f-d340-4ba9-a116-1c6090d70ac2" class="action-card" id="cardCalendar" aria-label="Календарь — Расписание соревнований, мероприятий и учебно-тренировочных сборов">
+                    <div class="action-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3 class="action-card__title">Календарь</h3>
+                    <p class="action-card__desc">Расписание соревнований, мероприятий и учебно-тренировочных сборов</p>
+                </a>
+                
+                <!-- Клубы -->
+                <a href="https://fsaspb.lsport.net/Page/668a0a2e-3862-4197-87b7-50e930e2e583" class="action-card" id="cardClubs" aria-label="Клубы — Спортивные школы и клубы, аффилированные с Федерацией">
+                    <div class="action-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="action-card__title">Клубы</h3>
+                    <p class="action-card__desc">Спортивные школы и клубы, аффилированные с Федерацией</p>
+                </a>
+            </div>
+        </section>
+        
+        <!-- TODO: Будущие секции контента (не отображаются) -->
+        <!-- DOC-001: Устав Федерации (обновлённая редакция) -->
+        <!-- DOC-002: Регистрационные документы (ОГРН, ИНН, выписка ЕГРЮЛ) -->
+        <!-- ACR-001: Приказ КФиС об аккредитации -->
+        <!-- SPO-001: Правила вида спорта -->
+        <!-- DOP-001: Антидопинговое соответствие (WADA, РУСАДА) -->
+        <!-- PRV-001: Политика обработки персональных данных (ФЗ-152) -->
+        <!-- TEAM-001: Списки кандидатов в сборную команду -->
+        <!-- ADM-001: Руководство и структура -->
+        <!-- REF-001: Реестры судей и клубов -->
+        <!-- RES-001: Результаты соревнований -->
+        <!-- FEED-001: Виртуальная приёмная -->
+        <!-- ACC-001: Версия для слабовидящих (ГОСТ Р 52872-2019) -->
+    </main>
+    
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__main">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <!-- ИЗОБРАЖЕНИЕ: Логотип footer (замените src) -->
+                    <img src="logo-light.png" alt="Логотип Федерации" class="footer__logo" id="footerLogo">
+                    <span class="footer__title">Федерация спортивной акробатики Санкт‑Петербурга</span>
+                </div>
+                
+                <div class="footer__contacts" id="footerContacts">
+                    <div>г. Санкт-Петербург, ул. Примерная, д. 1</div>
+                    <div>Телефон: <a href="tel:+78120000000">+7 (812) 000-00-00</a></div>
+                    <div>E-mail: <a href="mailto:info@spbacro.ru">info@spbacro.ru</a></div>
+                </div>
+                
+                <div class="footer__links">
+                    <a href="privacy.html" id="footerPrivacy">Политика обработки ПДн</a>
+                    <a href="#feedback" id="footerFeedback">Обратная связь</a>
+                    <a href="sitemap.html">Карта сайта</a>
+                </div>
+            </div>
+            
+            <!-- Партнёры -->
+            <div class="footer__partners">
+                <div class="footer__partners-title">Партнёры</div>
+                <div class="footer__partners-list" id="partnersList">
+                    <!-- ИЗОБРАЖЕНИЯ: Логотипы партнёров (замените src и alt) -->
+                    <img src="partner1.png" alt="Комитет по физической культуре и спорту" class="partner-logo">
+                    <img src="partner2.png" alt="Министерство спорта России" class="partner-logo">
+                    <img src="partner3.png" alt="Федерация акробатики России" class="partner-logo">
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer__bottom">
+            <div class="footer__legal" id="footerLegal">
+                ИНН: 0000000000 | ОГРН: 0000000000000
+            </div>
+            <div class="footer__copy">
+                © <span id="currentYear">2025</span> Федерация спортивной акробатики Санкт-Петербурга. Все права защищены.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- СКРИПТЫ -->
+    <script>
+        (function() {
+            'use strict';
+            
+            // ==================================
+            // Инициализация из конфигурации
+            // ==================================
+            function initFromConfig() {
+                // Установка ссылок навигации
+                const navMapping = {
+                    'navDocuments': CONFIG.links.DOCUMENTS_URL,
+                    'navRules': CONFIG.links.RULES_URL,
+                    'navAntidoping': CONFIG.links.ANTIDOPING_URL,
+                    'navCouncil': CONFIG.links.COUNCIL_URL,
+                    'navCalendar': CONFIG.links.CALENDAR_URL,
+                    'navClubs': CONFIG.links.CLUBS_URL
+                };
+                
+                for (const [id, url] of Object.entries(navMapping)) {
+                    const el = document.getElementById(id);
+                    if (el) el.href = url || '#';
+                }
+                
+                // Карточки
+                const cardMapping = {
+                    'cardDocuments': CONFIG.links.DOCUMENTS_URL,
+                    'cardRules': CONFIG.links.RULES_URL,
+                    'cardAntidoping': CONFIG.links.ANTIDOPING_URL,
+                    'cardCouncil': CONFIG.links.COUNCIL_URL,
+                    'cardCalendar': CONFIG.links.CALENDAR_URL,
+                    'cardClubs': CONFIG.links.CLUBS_URL
+                };
+                
+                for (const [id, url] of Object.entries(cardMapping)) {
+                    const el = document.getElementById(id);
+                    if (el) el.href = url || '#';
+                }
+                
+                // Социальные сети
+                const socialVK = document.getElementById('socialVK');
+                const socialTG = document.getElementById('socialTG');
+                const socialYT = document.getElementById('socialYT');
+                
+                if (socialVK) socialVK.href = CONFIG.social.VK_URL || '#';
+                if (socialTG) socialTG.href = CONFIG.social.TG_URL || '#';
+                if (socialYT) socialYT.href = CONFIG.social.YOUTUBE_URL || '#';
+                
+                // Hero
+                const heroSubtitle = document.getElementById('heroSubtitle');
+                if (heroSubtitle) heroSubtitle.textContent = CONFIG.hero.SLOGAN;
+                
+                const ctaPrimary = document.getElementById('ctaPrimary');
+                if (ctaPrimary) {
+                    ctaPrimary.textContent = CONFIG.hero.CTA_PRIMARY_TEXT;
+                    ctaPrimary.href = CONFIG.links.FEEDBACK_URL || '#';
+                }
+                
+                const ctaSecondary = document.getElementById('ctaSecondary');
+                if (ctaSecondary) {
+                    ctaSecondary.textContent = CONFIG.hero.CTA_SECONDARY_TEXT;
+                    ctaSecondary.href = CONFIG.links.CALENDAR_URL || '#';
+                }
+                
+                // Hero background
+                const heroBg = document.getElementById('heroBg');
+                if (heroBg && CONFIG.images.HERO_IMAGE_URL) {
+                    heroBg.style.backgroundImage = 'url(' + CONFIG.images.HERO_IMAGE_URL + ')';
+                }
+                
+                // Логотипы
+                const headerLogo = document.getElementById('headerLogo');
+                const footerLogo = document.getElementById('footerLogo');
+                if (headerLogo) headerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'logo-light.png';
+                if (footerLogo) footerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'logo-light.png';
+                
+                // Контакты в footer
+                const footerContacts = document.getElementById('footerContacts');
+                if (footerContacts) {
+                    footerContacts.innerHTML = 
+                        '<div>' + CONFIG.contacts.ADDRESS + '</div>' +
+                        '<div>Телефон: <a href="tel:' + CONFIG.contacts.PHONE.replace(/[^+\d]/g, '') + '">' + CONFIG.contacts.PHONE + '</a></div>' +
+                        '<div>E-mail: <a href="mailto:' + CONFIG.contacts.EMAIL + '">' + CONFIG.contacts.EMAIL + '</a></div>';
+                }
+                
+                // Юридические данные
+                const footerLegal = document.getElementById('footerLegal');
+                if (footerLegal) {
+                    footerLegal.textContent = 'ИНН: ' + CONFIG.contacts.INN + ' | ОГРН: ' + CONFIG.contacts.OGRN;
+                }
+                
+                // Footer ссылки
+                const footerPrivacy = document.getElementById('footerPrivacy');
+                const footerFeedback = document.getElementById('footerFeedback');
+                if (footerPrivacy) footerPrivacy.href = CONFIG.links.PRIVACY_URL || '#';
+                if (footerFeedback) footerFeedback.href = CONFIG.links.FEEDBACK_URL || '#';
+                
+                // Год
+                const currentYear = document.getElementById('currentYear');
+                if (currentYear) currentYear.textContent = new Date().getFullYear();
+                
+                // Партнёры
+                const partnersList = document.getElementById('partnersList');
+                if (partnersList && CONFIG.images.PARTNER_LOGOS && CONFIG.images.PARTNER_LOGOS.length > 0) {
+                    partnersList.innerHTML = '';
+                    CONFIG.images.PARTNER_LOGOS.forEach(function(partner) {
+                        const img = document.createElement('img');
+                        img.src = partner.src;
+                        img.alt = partner.alt;
+                        img.className = 'partner-logo';
+                        partnersList.appendChild(img);
+                    });
+                }
+                
+                // Панель доступности
+                const a11yBar = document.getElementById('a11yBar');
+                if (a11yBar && !CONFIG.accessibility.enableAccessibilityBar) {
+                    a11yBar.style.display = 'none';
+                }
+            }
+            
+            // ==================================
+            // Панель доступности
+            // ==================================
+            function initAccessibility() {
+                const body = document.body;
+                const storage = window.localStorage;
+                
+                // Загрузка сохранённых настроек
+                function loadSettings() {
+                    if (!storage) return;
+                    
+                    const fontSize = storage.getItem('a11y-font-size');
+                    const hc = storage.getItem('a11y-hc');
+                    const imgOff = storage.getItem('a11y-img-off');
+                    const ulinks = storage.getItem('a11y-ulinks');
+                    const noMotion = storage.getItem('a11y-no-motion');
+                    
+                    if (fontSize) {
+                        document.documentElement.style.setProperty('--font-size-base', fontSize + 'px');
+                    }
+                    if (hc === 'true') {
+                        body.setAttribute('data-hc', 'true');
+                        const btn = document.getElementById('hcToggle');
+                        if (btn) btn.setAttribute('aria-pressed', 'true');
+                    }
+                    if (imgOff === 'true') {
+                        body.setAttribute('data-img-off', 'true');
+                        const btn = document.getElementById('imgToggle');
+                        if (btn) btn.setAttribute('aria-pressed', 'true');
+                    }
+                    if (ulinks === 'true') {
+                        body.setAttribute('data-ulinks', 'true');
+                        const btn = document.getElementById('ulinksToggle');
+                        if (btn) btn.setAttribute('aria-pressed', 'true');
+                    }
+                    if (noMotion === 'true' || CONFIG.accessibility.disableAnimations) {
+                        body.setAttribute('data-no-motion', 'true');
+                    }
+                }
+                
+                loadSettings();
+                
+                // Размер шрифта
+                let currentFontSize = parseInt(storage && storage.getItem('a11y-font-size')) || CONFIG.accessibility.defaultFontSize || 16;
+                
+                const fontIncrease = document.getElementById('fontIncrease');
+                const fontDecrease = document.getElementById('fontDecrease');
+                
+                if (fontIncrease) {
+                    fontIncrease.addEventListener('click', function() {
+                        if (currentFontSize < 24) {
+                            currentFontSize += 2;
+                            document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
+                            if (storage) storage.setItem('a11y-font-size', currentFontSize);
+                        }
+                    });
+                }
+                
+                if (fontDecrease) {
+                    fontDecrease.addEventListener('click', function() {
+                        if (currentFontSize > 12) {
+                            currentFontSize -= 2;
+                            document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
+                            if (storage) storage.setItem('a11y-font-size', currentFontSize);
+                        }
+                    });
+                }
+                
+                // Высокая контрастность
+                const hcToggle = document.getElementById('hcToggle');
+                if (hcToggle) {
+                    hcToggle.addEventListener('click', function() {
+                        const isPressed = this.getAttribute('aria-pressed') === 'true';
+                        this.setAttribute('aria-pressed', !isPressed);
+                        body.setAttribute('data-hc', !isPressed);
+                        if (storage) storage.setItem('a11y-hc', !isPressed);
+                    });
+                }
+                
+                // Без изображений
+                const imgToggle = document.getElementById('imgToggle');
+                if (imgToggle) {
+                    imgToggle.addEventListener('click', function() {
+                        const isPressed = this.getAttribute('aria-pressed') === 'true';
+                        this.setAttribute('aria-pressed', !isPressed);
+                        body.setAttribute('data-img-off', !isPressed);
+                        if (storage) storage.setItem('a11y-img-off', !isPressed);
+                    });
+                }
+                
+                // Подчёркивание ссылок
+                const ulinksToggle = document.getElementById('ulinksToggle');
+                if (ulinksToggle) {
+                    ulinksToggle.addEventListener('click', function() {
+                        const isPressed = this.getAttribute('aria-pressed') === 'true';
+                        this.setAttribute('aria-pressed', !isPressed);
+                        body.setAttribute('data-ulinks', !isPressed);
+                        if (storage) storage.setItem('a11y-ulinks', !isPressed);
+                    });
+                }
+            }
+            
+            // ==================================
+            // Яндекс.Метрика
+            // ==================================
+            function initMetrika() {
+                if (!CONFIG.metrika.METRIKA_ID) return;
+                
+                (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+                (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+                
+                ym(CONFIG.metrika.METRIKA_ID, "init", {
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true
+                });
+            }
+            
+            // ==================================
+            // Инициализация
+            // ==================================
+            document.addEventListener('DOMContentLoaded', function() {
+                initFromConfig();
+                initAccessibility();
+                initMetrika();
+            });
+        })();
+    </script>
+    
+    <!-- Яндекс.Метрика noscript (если есть ID) -->
+    <noscript>
+        <div><img src="" style="position:absolute; left:-9999px;" alt=""/></div>
+    </noscript>
+</body>
+</html>
