@@ -65,7 +65,10 @@ social.YOUTUBE_URL      : "https://youtube.com/@spbacro"
 ──────────────────────────────────────────
 contacts.ADDRESS        : "г. Санкт-Петербург, ул. Примерная, д. 1"
 contacts.EMAIL          : "info@spbacro.ru"
-contacts.PHONE          : "+7 (812) 000-00-00"
+contacts.PHONES         : [                 — Массив телефонов
+  { number: "+7 (911) 260-46-10", label: "" },
+  { number: "+7 (911) 224-78-17", label: "" }
+]
 contacts.INN            : "0000000000"
 contacts.OGRN           : "0000000000000"
 
@@ -136,13 +139,21 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             "streetAddress": "ул. Примерная, д. 1",
             "addressCountry": "RU"
         },
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+7-812-000-00-00",
-            "email": "info@spbacro.ru",
-            "contactType": "customer service",
-            "availableLanguage": "Russian"
-        },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": "+7-911-260-46-10",
+                "contactType": "customer service",
+                "availableLanguage": "Russian"
+            },
+            {
+                "@type": "ContactPoint",
+                "telephone": "+7-911-224-78-17",
+                "contactType": "customer service",
+                "availableLanguage": "Russian"
+            }
+        ],
+        "email": "info@fsaspb.ru",
         "sameAs": [
             "https://vk.com/spbacro",
             "https://t.me/spbacro",
@@ -528,8 +539,9 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             overflow: hidden;
             height: var(--nav-height, auto);
             contain: layout style;
-            will-change: height;
-            transition: height 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: height, opacity;
+            transition: height 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        visibility 0ms linear 0ms;
         }
         
         /* Hidden state - collapses height to 0 */
@@ -537,16 +549,21 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             height: 0 !important;
             visibility: hidden;
             pointer-events: none;
+            transition: height 350ms cubic-bezier(0.55, 0.085, 0.68, 0.53),
+                        visibility 0ms linear 350ms;
         }
         
         /* Inner container for opacity transition */
         .header__nav-inner {
-            transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
             opacity: 1;
+            transform: translateY(0);
         }
         
         .header__nav-wrapper.nav-hidden .header__nav-inner {
             opacity: 0;
+            transform: translateY(-8px);
         }
         
         /* Disable transitions during initial measurement */
@@ -986,6 +1003,22 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             line-height: 1.7;
         }
         
+        .footer__contacts .contact-phones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+        
+        .footer__contacts .phone-link {
+            color: var(--color-accent-2);
+            white-space: nowrap;
+            transition: color var(--transition);
+        }
+        
+        .footer__contacts .phone-link:hover {
+            color: var(--color-accent-2-hover);
+        }
+        
         .footer__contacts a {
             color: var(--color-accent-2);
         }
@@ -1200,16 +1233,19 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             
             // Социальные сети
             social: {
-                VK_URL: "https://vk.com/fsaspb",
-                TG_URL: "https://t.me/fsaspb",
-                YOUTUBE_URL: "https://youtube.com/@fsaspb"
+                VK_URL: "",    // https://vk.com/fsaspb
+                TG_URL: "",     // https://t.me/fsaspb
+                YOUTUBE_URL: ""   //https://youtube.com/@fsaspb
             },
             
             // Контактные данные
             contacts: {
                 ADDRESS: "195269, г. Санкт-Петербург, ул. Учительская, д. 19, к. 2, кв. 1",
                 EMAIL: "info@fsaspb.ru",
-                PHONE: "+7 (911) 260-46-10 , +7 (911) 224-78-17",
+                PHONES: [
+                    { number: "+7 (911) 260-46-10", label: "" },
+                    { number: "+7 (911) 224-78-17", label: "" }
+                ],
                 INN: "7804290990",
                 OGRN: "1137800011282"
             },
@@ -1634,9 +1670,20 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 // Контакты в footer
                 const footerContacts = document.getElementById('footerContacts');
                 if (footerContacts) {
+                    // Build phone links
+                    let phonesHtml = '';
+                    if (CONFIG.contacts.PHONES && CONFIG.contacts.PHONES.length > 0) {
+                        const phoneLinks = CONFIG.contacts.PHONES.map(function(p) {
+                            const cleanNum = p.number.replace(/[^+\d]/g, '');
+                            const label = p.label ? ' (' + p.label + ')' : '';
+                            return '<a href="tel:' + cleanNum + '" class="phone-link">' + p.number + '</a>' + label;
+                        });
+                        phonesHtml = '<div class="contact-phones">Телефоны: ' + phoneLinks.join(', ') + '</div>';
+                    }
+                    
                     footerContacts.innerHTML = 
                         '<div>' + CONFIG.contacts.ADDRESS + '</div>' +
-                        '<div>Телефон: <a href="tel:' + CONFIG.contacts.PHONE.replace(/[^+\d]/g, '') + '">' + CONFIG.contacts.PHONE + '</a></div>' +
+                        phonesHtml +
                         '<div>E-mail: <a href="mailto:' + CONFIG.contacts.EMAIL + '">' + CONFIG.contacts.EMAIL + '</a></div>';
                 }
                 
