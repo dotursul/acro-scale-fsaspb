@@ -14,6 +14,27 @@
         "panel": "shared"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Validate index.html (pre-deploy check)",
+      "type": "shell",
+      "command": "$content = Get-Content index.html -Raw -Encoding UTF8; $errors = @(); if ($content -notmatch 'CONFIG\\s*=') { $errors += 'CONFIG object not found' }; if ($content -match '(api[_-]?key|secret|password)\\s*[:=]\\s*[\"''].+[\"'']') { $errors += 'Possible credential detected' }; if ($content -notmatch '<title>') { $errors += 'Missing <title> tag' }; if ($content -notmatch 'meta.*description') { $errors += 'Missing meta description' }; if ($content -notmatch 'application/ld\\+json') { $errors += 'Missing JSON-LD schema' }; if ($errors.Count -gt 0) { Write-Host \"VALIDATION FAILED:\" -ForegroundColor Red; $errors | ForEach-Object { Write-Host \"  - $_\" -ForegroundColor Red }; exit 1 } else { Write-Host 'All checks passed' -ForegroundColor Green }",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Deploy with validation",
+      "dependsOn": [
+        "Validate index.html (pre-deploy check)",
+        "Deploy index.html to Yandex Cloud"
+      ],
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": []
     }
   ]
 }

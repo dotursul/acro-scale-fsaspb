@@ -57,27 +57,30 @@ links.PRIVACY_URL       : "privacy.html"    — Политика обработ�
 
 СОЦИАЛЬНЫЕ СЕТИ:
 ──────────────────────────────────────────
-social.VK_URL           : "https://vk.com/spbacro"
-social.TG_URL           : "https://t.me/spbacro"
-social.YOUTUBE_URL      : "https://youtube.com/@spbacro"
+social.VK_URL           : "https://vk.com/fsaspb"
+social.TG_URL           : "https://t.me/fsaspb"
+social.YOUTUBE_URL      : "https://youtube.com/@fsaspb"
 
 КОНТАКТНЫЕ ДАННЫЕ:
 ──────────────────────────────────────────
-contacts.ADDRESS        : "г. Санкт-Петербург, ул. Примерная, д. 1"
-contacts.EMAIL          : "info@spbacro.ru"
+contacts.ADDRESS        : "195269, г. Санкт-Петербург, ул. Учительская, д. 19, к. 2, кв. 1"
+contacts.EMAILS         : [                 — Массив email-адресов
+  { address: "team@fsaspb.ru",  label: "Сотрудничество" },
+  { address: "info@fsaspb.ru",  label: "Приёмная федерации" }
+]
 contacts.PHONES         : [                 — Массив телефонов
   { number: "+7 (911) 260-46-10", label: "" },
   { number: "+7 (911) 224-78-17", label: "" }
 ]
-contacts.INN            : "0000000000"
-contacts.OGRN           : "0000000000000"
+contacts.INN            : "7804290990"
+contacts.OGRN           : "1137800011282"
 
 SEO И МЕТАДАННЫЕ:
 ──────────────────────────────────────────
 seo.TITLE               : "Федерация спортивной акробатики Санкт-Петербурга"
 seo.DESCRIPTION         : "Официальный сайт Федерации спортивной акробатики..."
-seo.OG_IMAGE            : "og-image.jpg"
-seo.SITE_URL            : "https://spbacro.ru"
+seo.OG_IMAGE            : "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG"
+seo.SITE_URL            : "https://www.fsaspb.ru"
 
 АНАЛИТИКА:
 ──────────────────────────────────────────
@@ -103,25 +106,33 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="https://storage.yandexcloud.net/www.fsaspb.ru/logos/favicon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://storage.yandexcloud.net/www.fsaspb.ru/logos/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://storage.yandexcloud.net/www.fsaspb.ru/logos/favicon-192.png">
+    
     <!-- SEO: Замените на актуальные данные из CONFIG.seo -->
     <title>Федерация спортивной акробатики Санкт-Петербурга</title>
     <meta name="description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга. Документы, правила, календарь соревнований, информация о клубах.">
     <meta name="keywords" content="спортивная акробатика, Санкт-Петербург, федерация, соревнования, клубы">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.fsaspb.ru/">
+    <meta name="geo.region" content="RU-SPE">
+    <meta name="geo.placename" content="Санкт-Петербург">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Федерация спортивной акробатики Санкт-Петербурга">
     <meta property="og:description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга">
-    <meta property="og:image" content="og-image.jpg">
-    <meta property="og:url" content="https://spbacro.ru">
+    <meta property="og:image" content="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG">
+    <meta property="og:url" content="https://www.fsaspb.ru">
     <meta property="og:locale" content="ru_RU">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Федерация спортивной акробатики Санкт-Петербурга">
     <meta name="twitter:description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга">
-    <meta name="twitter:image" content="og-image.jpg">
+    <meta name="twitter:image" content="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG">
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -130,13 +141,14 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
         "@type": "SportsOrganization",
         "name": "Федерация спортивной акробатики Санкт-Петербурга",
         "alternateName": "ФСАСПБ",
-        "url": "https://spbacro.ru",
-        "logo": "https://spbacro.ru/logo-light.png",
+        "url": "https://www.fsaspb.ru",
+        "logo": "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
         "description": "Региональная общественная организация, развивающая спортивную акробатику в Санкт-Петербурге",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Санкт-Петербург",
-            "streetAddress": "ул. Примерная, д. 1",
+            "streetAddress": "ул. Учительская, д. 19, к. 2, кв. 1",
+            "postalCode": "195269",
             "addressCountry": "RU"
         },
         "contactPoint": [
@@ -151,14 +163,24 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 "telephone": "+7-911-224-78-17",
                 "contactType": "customer service",
                 "availableLanguage": "Russian"
+            },
+            {
+                "@type": "ContactPoint",
+                "email": "team@fsaspb.ru",
+                "contactType": "sales",
+                "description": "Сотрудничество",
+                "availableLanguage": "Russian"
+            },
+            {
+                "@type": "ContactPoint",
+                "email": "info@fsaspb.ru",
+                "contactType": "customer service",
+                "description": "Приёмная федерации",
+                "availableLanguage": "Russian"
             }
         ],
-        "email": "info@fsaspb.ru",
-        "sameAs": [
-            "https://vk.com/spbacro",
-            "https://t.me/spbacro",
-            "https://youtube.com/@spbacro"
-        ]
+        "email": ["info@fsaspb.ru", "team@fsaspb.ru"],
+        "sameAs": []
     }
     </script>
     
@@ -1019,6 +1041,22 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             color: var(--color-accent-2-hover);
         }
         
+        .footer__contacts .contact-emails {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+        
+        .footer__contacts .email-link {
+            color: var(--color-accent-2);
+            white-space: nowrap;
+            transition: color var(--transition);
+        }
+        
+        .footer__contacts .email-link:hover {
+            color: var(--color-accent-2-hover);
+        }
+        
         .footer__contacts a {
             color: var(--color-accent-2);
         }
@@ -1241,7 +1279,10 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             // Контактные данные
             contacts: {
                 ADDRESS: "195269, г. Санкт-Петербург, ул. Учительская, д. 19, к. 2, кв. 1",
-                EMAIL: "info@fsaspb.ru",
+                EMAILS: [
+                    { address: "team@fsaspb.ru", label: "Сотрудничество" },
+                    { address: "info@fsaspb.ru", label: "Приёмная федерации" }
+                ],
                 PHONES: [
                     { number: "+7 (911) 260-46-10", label: "" },
                     { number: "+7 (911) 224-78-17", label: "" }
@@ -1255,7 +1296,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 TITLE: "Федерация спортивной акробатики Санкт-Петербурга",
                 DESCRIPTION: "Официальный сайт Федерации спортивной акробатики Санкт-Петербурга",
                 OG_IMAGE: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
-                SITE_URL: "https://fsaspb.ru"
+                SITE_URL: "https://www.fsaspb.ru"
             },
             
             // Яндекс.Метрика
@@ -1355,17 +1396,17 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 </div>
                 
                 <div class="header__socials">
-                    <a href="https://vk.com/spbacro" class="social-link" id="socialVK" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer">
+                    <a href="#" class="social-link" id="socialVK" aria-label="ВКонтакте" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.596-.19 1.365 1.26 2.179 1.818.615.422 1.084.33 1.084.33l2.178-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.463-3.248.999-1.332 1.398-2.146 1.273-2.496-.119-.332-.855-.245-.855-.245l-2.45.015s-.182-.025-.316.056c-.133.079-.218.264-.218.264s-.392 1.044-.915 1.932c-1.104 1.874-1.544 1.972-1.725 1.856-.42-.27-.315-1.085-.315-1.664 0-1.808.274-2.562-.535-2.757-.268-.065-.466-.107-1.153-.114-.881-.009-1.627.003-2.05.21-.281.138-.497.444-.365.462.163.022.534.1.73.366.254.343.245 1.115.245 1.115s.146 2.13-.34 2.394c-.333.182-.79-.189-1.77-1.887-.5-.868-.879-1.83-.879-1.83s-.073-.18-.203-.277c-.158-.117-.378-.155-.378-.155l-2.327.015s-.349.01-.477.161c-.114.135-.009.414-.009.414s1.839 4.302 3.921 6.468c1.908 1.986 4.075 1.854 4.075 1.854h.982z"/>
                         </svg>
                     </a>
-                    <a href="https://t.me/spbacro" class="social-link" id="socialTG" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+                    <a href="#" class="social-link" id="socialTG" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
                         </svg>
                     </a>
-                    <a href="https://youtube.com/@spbacro" class="social-link" id="socialYT" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                    <a href="#" class="social-link" id="socialYT" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                         </svg>
@@ -1454,7 +1495,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             
             <div class="hero__content">
                 <h1 class="hero__title" id="heroTitle">Федерация спортивной акробатики Санкт‑Петербурга</h1>
-                <p class="hero__subtitle" id="heroSubtitle">Развиваем спортивную акробатику в Санкт-Петербурге с 1939 года</p>
+                <p class="hero__subtitle" id="heroSubtitle">Развиваем спортивную акробатику в Санкт-Петербурге с 2011 года</p>
                 <div class="hero__cta">
                     <a href="#feedback" class="btn btn--primary" id="ctaPrimary">Связаться</a>
                     <a href="https://fsaspb.lsport.net/Page/7100125f-d340-4ba9-a116-1c6090d70ac2" class="btn btn--secondary" id="ctaSecondary">Календарь событий</a>
@@ -1554,9 +1595,9 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 </div>
                 
                 <div class="footer__contacts" id="footerContacts">
-                    <div>г. Санкт-Петербург, ул. Примерная, д. 1</div>
-                    <div>Телефон: <a href="tel:+78120000000">+7 (812) 000-00-00</a></div>
-                    <div>E-mail: <a href="mailto:info@spbacro.ru">info@spbacro.ru</a></div>
+                    <div>195269, г. Санкт-Петербург, ул. Учительская, д. 19, к. 2, кв. 1</div>
+                    <div class="contact-phones">Телефоны: <a href="tel:+79112604610" class="phone-link">+7 (911) 260-46-10</a>, <a href="tel:+79112247817" class="phone-link">+7 (911) 224-78-17</a></div>
+                    <div class="contact-emails">E-mail: <a href="mailto:team@fsaspb.ru" class="email-link">team@fsaspb.ru</a> (Сотрудничество), <a href="mailto:info@fsaspb.ru" class="email-link">info@fsaspb.ru</a> (Приёмная федерации)</div>
                 </div>
                 
                 <div class="footer__links">
@@ -1578,7 +1619,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
         
         <div class="footer__bottom">
             <div class="footer__legal" id="footerLegal">
-                ИНН: 0000000000 | ОГРН: 0000000000000
+                ИНН: 7804290990 | ОГРН: 1137800011282
             </div>
             <div class="footer__copy">
                 © <span id="currentYear">2025</span> Федерация спортивной акробатики Санкт-Петербурга. Все права защищены.
@@ -1681,10 +1722,20 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                         phonesHtml = '<div class="contact-phones">Телефоны: ' + phoneLinks.join(', ') + '</div>';
                     }
                     
+                    // Build email links
+                    let emailsHtml = '';
+                    if (CONFIG.contacts.EMAILS && CONFIG.contacts.EMAILS.length > 0) {
+                        const emailLinks = CONFIG.contacts.EMAILS.map(function(e) {
+                            const label = e.label ? ' (' + e.label + ')' : '';
+                            return '<a href="mailto:' + e.address + '" class="email-link">' + e.address + '</a>' + label;
+                        });
+                        emailsHtml = '<div class="contact-emails">E-mail: ' + emailLinks.join(', ') + '</div>';
+                    }
+                    
                     footerContacts.innerHTML = 
                         '<div>' + CONFIG.contacts.ADDRESS + '</div>' +
                         phonesHtml +
-                        '<div>E-mail: <a href="mailto:' + CONFIG.contacts.EMAIL + '">' + CONFIG.contacts.EMAIL + '</a></div>';
+                        emailsHtml;
                 }
                 
                 // Юридические данные
