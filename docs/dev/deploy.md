@@ -1,5 +1,5 @@
 # Deployment Workflow
-> last-updated: 2025-03-21
+> last-updated: 2026-06-09
 
 ## Prerequisites
 - `yc` CLI installed (`$env:USERPROFILE\yandex-cloud\bin\yc.exe`)
@@ -41,6 +41,22 @@ yc storage s3api put-object --bucket www.fsaspb.ru --key logos/example.jpg --bod
 # SVG
 yc storage s3api put-object --bucket www.fsaspb.ru --key logos/example.svg --body logos/example.svg --content-type 'image/svg+xml'
 ```
+
+### News images
+News photos are stored under `news/<slug>/` in the bucket. Keys must match `CONFIG.news.items[].cover.src` and `gallery[].src`.
+
+```powershell
+# Example: upload one news photo
+& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" storage s3api put-object `
+  --bucket www.fsaspb.ru `
+  --key news/worldcup26/IMG_8899.PNG `
+  --body news/WorldCup26/IMG_8899.PNG `
+  --content-type 'image/png'
+
+# After adding news items, always redeploy index.html too
+```
+
+Current bucket prefixes: `news/worldcup26/`, `news/chrus26/`, `news/vahro/`, `news/13-19/`.
 
 ## Content-Type Reference
 

@@ -1,5 +1,5 @@
 # Yandex Cloud Infrastructure
-> last-updated: 2026-03-21
+> last-updated: 2026-06-09
 
 ## Overview
 
@@ -26,6 +26,7 @@
   - `logos/` — partner and org logos (PNG, JPG)
   - `logos/favicon-192.png` — 192×192 favicon (30 KB)
   - `logos/favicon-32.png` — 32×32 favicon (2 KB)
+  - `news/` — news section images, grouped by slug (`worldcup26/`, `chrus26/`, `vahro/`, `13-19/`)
 - **Deploy command**:
   ```powershell
   & "$env:USERPROFILE\yandex-cloud\bin\yc.exe" storage s3api put-object `

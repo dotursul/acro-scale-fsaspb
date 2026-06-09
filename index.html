@@ -974,6 +974,179 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             color: var(--color-muted);
             line-height: 1.5;
         }
+
+        /* ========================================
+           NEWS (Новости)
+           ======================================== */
+        .news-section {
+            padding: 5rem 1.5rem;
+            background:
+                radial-gradient(circle at top left, rgba(214, 40, 40, 0.08), transparent 35%),
+                linear-gradient(180deg, rgba(47, 111, 237, 0.04) 0%, var(--color-surface) 100%);
+        }
+
+        .news-section__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-section__title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            color: var(--color-text);
+            letter-spacing: -0.02em;
+        }
+
+        .news-section__subtitle {
+            text-align: center;
+            color: var(--color-muted);
+            margin-bottom: 3rem;
+            font-size: 1.125rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .news-section__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-card__cover {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: var(--color-border);
+        }
+
+        .news-card__body {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .news-card__date {
+            display: inline-flex;
+            align-self: flex-start;
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(47, 111, 237, 0.08);
+            color: var(--color-accent-2);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .news-card__title {
+            font-size: 1.375rem;
+            line-height: 1.3;
+            color: var(--color-text);
+        }
+
+        .news-card__lead {
+            color: var(--color-muted);
+            line-height: 1.7;
+        }
+
+        .news-card__details {
+            border-top: 1px solid var(--color-border);
+            padding-top: 1rem;
+        }
+
+        .news-card__summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        .news-card__summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .news-card__summary::after {
+            content: '+';
+            flex-shrink: 0;
+            width: 1.75rem;
+            height: 1.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: rgba(214, 40, 40, 0.08);
+            color: var(--color-accent);
+            font-size: 1.125rem;
+            line-height: 1;
+        }
+
+        .news-card__details[open] .news-card__summary::after {
+            content: '−';
+        }
+
+        .news-card__summary:focus-visible {
+            outline: 3px solid var(--color-focus);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+
+        .news-card__content {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .news-card__paragraph {
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        .news-card__gallery-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .news-card__gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .news-card__gallery-item {
+            margin: 0;
+        }
+
+        .news-card__gallery-image {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--color-border);
+            background: var(--color-border);
+        }
+
+        .news-card__empty {
+            margin: 0;
+            color: var(--color-muted);
+            text-align: center;
+        }
         
         /* ========================================
            FOOTER
@@ -1189,8 +1362,17 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             .quick-actions {
                 padding: 2.5rem 1rem;
             }
+
+            .news-section {
+                padding: 2.5rem 1rem;
+            }
             
             .quick-actions__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-section__grid,
+            .news-card__gallery {
                 grid-template-columns: 1fr;
             }
             
@@ -1246,8 +1428,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             // Изображения (замените пути на актуальные)
             images: {
                 LOGO_LIGHT_URL: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
-                LOGO_DARK_URL: "logo-dark.png",
-                HERO_IMAGE_URL: "hero-bg.jpg",
+                LOGO_DARK_URL: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
+                HERO_IMAGE_URL: "",
                 HERO_VIDEO_URL: "hero-video.mp4",
                 HERO_VIDEO_POSTER: "hero-poster.jpg",
                 PARTNER_LOGOS: [
@@ -1317,6 +1499,173 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 SLOGAN: "Развиваем спортивную акробатику в Санкт-Петербурге с 2011 года",
                 CTA_PRIMARY_TEXT: "Связаться",
                 CTA_SECONDARY_TEXT: "Календарь событий"
+            },
+
+            // Новости
+            news: {
+                SECTION_TITLE: "Новости Федерации",
+                SECTION_SUBTITLE: "Актуальные результаты соревнований и события спортивной акробатики Санкт-Петербурга.",
+                DETAILS_BUTTON_TEXT: "Читать полностью и смотреть фото",
+                GALLERY_TITLE: "Фотографии",
+                EMPTY_STATE: "Новости скоро появятся на сайте.",
+                items: [
+                    {
+                        id: "worldcup-26",
+                        slug: "worldcup26",
+                        title: "Третий этап Кубка мира по спортивной акробатике в Бургасе",
+                        date: "2026-05-31",
+                        dateLabel: "29-31 мая",
+                        lead: "С 29 по 31 мая в Бургасе (Болгария) прошёл третий этап Кубка мира по спортивной акробатике. Российская сборная впервые за пять лет выступила на международной арене под национальным флагом и с гимном России.",
+                        paragraphs: [
+                            "С 29 по 31 мая в Бургасе (Болгария) прошёл третий этап Кубка мира по спортивной акробатике. Этот турнир стал знаковым для российской сборной: впервые за пять лет наши спортсмены выступили на международной арене под национальным флагом и с гимном России.",
+                            "Серебряными призёрами соревнований стала женская тройка в составе Ксении Красивской, Лилии Боталовой и Анны Астафьевой. Золотые медали завоевала смешанная пара — Елизавета Медведева и Олег Майоров. Оба состава представляют ГБУ ДО СШОР «ВОВИС».",
+                            "Поздравляем спортсменов с достойными результатами и успешным выступлением на международном старте! Благодарим тренерский штаб за качественную подготовку атлетов."
+                        ],
+                        cover: {
+                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/worldcup26/IMG_8899.PNG",
+                            alt: "Сборная России по спортивной акробатике с медалями на фоне баннера Кубка мира в Бургасе",
+                            fit: "contain",
+                            position: "center center",
+                            background: "#eef2f8"
+                        },
+                        gallery: [
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/worldcup26/IMG_8900.PNG",
+                                alt: "Церемония награждения смешанных пар на этапе Кубка мира в Бургасе: Елизавета Медведева и Олег Майоров с золотыми медалями",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/worldcup26/IMG_8901.PNG",
+                                alt: "Церемония награждения женских троек на этапе Кубка мира в Бургасе: Ксения Красивская, Лилия Боталова и Анна Астафьева с серебряными медалями",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            }
+                        ]
+                    },
+                    {
+                        id: "ch-rus-26",
+                        slug: "chrus26",
+                        title: "Чемпионат России по спортивной акробатике в Красноярске",
+                        date: "2026-05-20",
+                        dateLabel: "18-20 мая",
+                        lead: "С 18 по 20 мая в Красноярске прошёл Чемпионат России по спортивной акробатике, объединивший 300 сильнейших спортсменов из 44 городов страны.",
+                        paragraphs: [
+                            "С 18 по 20 мая в Красноярске прошёл Чемпионат России по спортивной акробатике, объединивший 300 сильнейших спортсменов из 44 городов страны.",
+                            "Победителями соревнований стали смешанная пара Елизавета Медведева и Олег Майоров, а также женская тройка Ксения Красивская, Лилия Боталова и Анна Астафьева, представляющие ГБУ ДО СШОР «ВОВИС».",
+                            "Серебряными призёрами чемпионата стали Ксения Колотова и Ксения Кузнецова, тренирующиеся в ГБУ «СПб ЦФКиС» и РОФСО «ЮНОСТЬ РОССИИ».",
+                            "По итогам соревнований спортсмены успешно прошли отбор на чемпионат мира по спортивной акробатике, который состоится с 24 по 27 сентября в Пезаро (Италия).",
+                            "Поздравляем спортсменов с заслуженными наградами и желаем дальнейших успехов на международной арене. Благодарим тренеров за подготовку спортсменов к главным стартам сезона!"
+                        ],
+                        cover: {
+                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/chrus26/IMG_8849.PNG",
+                            alt: "Церемония награждения смешанных пар на Чемпионате России в Красноярске: Елизавета Медведева и Олег Майоров с золотыми медалями",
+                            fit: "contain",
+                            position: "center center",
+                            background: "#eef2f8"
+                        },
+                        gallery: [
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/chrus26/IMG_8848.PNG",
+                                alt: "Церемония награждения женских троек на Чемпионате России в Красноярске",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/chrus26/IMG_8850.PNG",
+                                alt: "Общее фото победителей и призёров Чемпионата России по спортивной акробатике в Красноярске",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            }
+                        ]
+                    },
+                    {
+                        id: "vahro-memory",
+                        slug: "vahro",
+                        title: "Соревнования памяти Евгения Николаевича Вахрамеева",
+                        date: "2026-05-08",
+                        dateLabel: "6-8 мая",
+                        lead: "С 6 по 8 мая состоялись соревнования памяти Евгения Николаевича Вахрамеева - выдающегося тренера и одного из ключевых деятелей в развитии спортивной акробатики в Ленинграде и Санкт-Петербурге.",
+                        paragraphs: [
+                            "С 6 по 8 мая состоялись соревнования памяти Евгения Николаевича Вахрамеева - выдающегося тренера и одного из ключевых деятелей в развитии спортивной акробатики в Ленинграде и Санкт-Петербурге.",
+                            "Евгений Николаевич Вахрамеев - заслуженный тренер России, внесший значительный вклад в становление отечественной школы акробатики.",
+                            "Он специализировался на мужских парах и воспитал спортсменов высокого уровня. В 1989 году под его руководством Александр Ильенко и Павел Бережной стали обладателями Кубка СССР.",
+                            "Евгений Николаевич сконструировал специальный тренировочный батут, который использовался вместе с ямами и матами, обеспечивая акробатам более безопасные и эффективные условия для освоения сложных элементов.",
+                            "Соревнования памяти Евгения Николаевича Вахрамеева - это не только дань уважения, но и продолжение дела, которому он посвятил свою жизнь."
+                        ],
+                        cover: {
+                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/vahro-memorial-collage.jpg",
+                            alt: "Коллаж памяти заслуженного тренера России Евгения Николаевича Вахрамеева"
+                        },
+                        gallery: [
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/vahro-opening-ceremony.jpg",
+                                alt: "Участник церемонии на соревнованиях памяти Евгения Вахрамеева обращается к юным спортсменам"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/vahro-award-meeting.jpg",
+                                alt: "Участники соревнований памяти Евгения Вахрамеева во время общения на церемонии"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/IMG_4572.jpg",
+                                alt: "Общий вид соревновательной площадки и церемонии открытия турнира памяти Евгения Вахрамеева",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/IMG_4624.jpg",
+                                alt: "Общее фото участников, тренеров и призеров соревнований памяти Евгения Вахрамеева",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/IMG_4646.jpg",
+                                alt: "Церемония награждения призеров на соревнованиях памяти Евгения Вахрамеева",
+                                fit: "contain",
+                                position: "center center",
+                                background: "#eef2f8"
+                            }
+                        ]
+                    },
+                    {
+                        id: "russia-juniors-13-19",
+                        slug: "13-19",
+                        title: "Первенство России по спортивной акробатике среди юниоров и юниорок 13-19 лет",
+                        date: "2026-04-20",
+                        dateLabel: "17-20 апреля",
+                        lead: "С 17 по 20 апреля в Великом Новгороде прошло Первенство России по спортивной акробатике среди юниоров и юниорок 13-19 лет. Елизавета Печорина и Артем Федоров завоевали золотые медали в многоборье и победили в финальных упражнениях.",
+                        paragraphs: [
+                            "С 17 по 20 апреля в Великом Новгороде прошло Первенство России по спортивной акробатике среди юниоров и юниорок 13-19 лет - одно из главных событий национального уровня.",
+                            "По итогам соревнований Елизавета Печорина и Артем Федоров завоевали золотые медали в многоборье, а также стали победителями в финальных упражнениях.",
+                            "К соревнованиям спортсменов подготовили Дмитрий Алексеевич Винников и Виктория Анатольевна Винникова.",
+                            "Ранее Артем и Лиза на протяжении долгого времени тренировались под руководством Алексеевой Юлианы Викторовны и Бичуриной Риммы Алексеевны.",
+                            "Благодарим тренеров за огромный вклад в подготовку спортсменов."
+                        ],
+                        cover: {
+                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/13-19/russia-juniors-podium.png",
+                            alt: "Елизавета Печорина и Артем Федоров с золотыми медалями и дипломами Первенства России",
+                            fit: "contain",
+                            position: "center center",
+                            background: "#f3ecf7"
+                        },
+                        gallery: [
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/13-19/russia-juniors-portrait.png",
+                                alt: "Елизавета Печорина и Артем Федоров перед выступлением на Первенстве России"
+                            },
+                            {
+                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/13-19/russia-juniors-balance.png",
+                                alt: "Елизавета Печорина и Артем Федоров выполняют балансный элемент на Первенстве России"
+                            }
+                        ]
+                    }
+                ]
             }
         };
         
@@ -1382,7 +1731,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
     <header class="header" role="banner">
         <div class="header__top">
             <div class="header__brand">
-                <img src="logo-light.png" alt="Логотип Федерации спортивной акробатики Санкт-Петербурга" class="header__logo" id="headerLogo">
+                <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG" alt="Логотип Федерации спортивной акробатики Санкт-Петербурга" class="header__logo" id="headerLogo">
                 <span class="header__title" id="headerTitle">Федерация спортивной акробатики Санкт‑Петербурга</span>
             </div>
             
@@ -1502,6 +1851,20 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 </div>
             </div>
         </section>
+
+        <section class="news-section" aria-labelledby="newsTitle">
+            <div class="news-section__inner">
+                <h2 class="news-section__title" id="newsTitle">Новости Федерации</h2>
+                <p class="news-section__subtitle" id="newsSubtitle">Актуальные результаты соревнований и события спортивной акробатики Санкт-Петербурга.</p>
+                <div class="news-section__grid" id="newsGrid">
+                    <article class="news-card">
+                        <div class="news-card__body">
+                            <p class="news-card__empty">Новости скоро появятся на сайте.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
         
         <!-- БЫСТРЫЕ ДЕЙСТВИЯ -->
         <section class="quick-actions" aria-labelledby="quickActionsTitle">
@@ -1590,7 +1953,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
         <div class="footer__main">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="logo-light.png" alt="Логотип Федерации" class="footer__logo" id="footerLogo">
+                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG" alt="Логотип Федерации" class="footer__logo" id="footerLogo">
                     <span class="footer__title">Федерация спортивной акробатики Санкт‑Петербурга</span>
                 </div>
                 
@@ -1610,9 +1973,9 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             <div class="footer__partners">
                 <div class="footer__partners-title">Партнёры</div>
                 <div class="footer__partners-list" id="partnersList">
-                    <img src="partner1.png" alt="Комитет по физической культуре и спорту Санкт-Петербурга" class="partner-logo">
-                    <img src="partner2.png" alt="Министерство спорта России" class="partner-logo">
-                    <img src="partner3.png" alt="Федерация гимнастики России" class="partner-logo">
+                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/sports-committee.jpg" alt="Комитет по физической культуре и спорту Санкт-Петербурга" class="partner-logo">
+                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/min-sports-rf.png" alt="Министерство спорта России" class="partner-logo">
+                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/gymnastics-rf.png" alt="Федерация гимнастики России" class="partner-logo">
                 </div>
             </div>
         </div>
@@ -1636,6 +1999,127 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             // Detect reduced motion preference
             // ==================================
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function createNewsCard(newsItem, detailsButtonText, galleryTitle) {
+                const article = document.createElement('article');
+                article.className = 'news-card';
+                article.id = 'news-' + newsItem.slug;
+
+                const cover = document.createElement('img');
+                cover.className = 'news-card__cover';
+                cover.src = newsItem.cover.src;
+                cover.alt = newsItem.cover.alt;
+                cover.loading = 'lazy';
+                if (newsItem.cover.fit) cover.style.objectFit = newsItem.cover.fit;
+                if (newsItem.cover.position) cover.style.objectPosition = newsItem.cover.position;
+                if (newsItem.cover.background) cover.style.background = newsItem.cover.background;
+                article.appendChild(cover);
+
+                const body = document.createElement('div');
+                body.className = 'news-card__body';
+
+                const date = document.createElement('time');
+                date.className = 'news-card__date';
+                date.dateTime = newsItem.date;
+                date.textContent = newsItem.dateLabel;
+                body.appendChild(date);
+
+                const title = document.createElement('h3');
+                title.className = 'news-card__title';
+                title.textContent = newsItem.title;
+                body.appendChild(title);
+
+                const lead = document.createElement('p');
+                lead.className = 'news-card__lead';
+                lead.textContent = newsItem.lead;
+                body.appendChild(lead);
+
+                const details = document.createElement('details');
+                details.className = 'news-card__details';
+
+                const summary = document.createElement('summary');
+                summary.className = 'news-card__summary';
+                summary.textContent = detailsButtonText;
+                details.appendChild(summary);
+
+                const content = document.createElement('div');
+                content.className = 'news-card__content';
+
+                newsItem.paragraphs.forEach(function(paragraphText) {
+                    const paragraph = document.createElement('p');
+                    paragraph.className = 'news-card__paragraph';
+                    paragraph.textContent = paragraphText;
+                    content.appendChild(paragraph);
+                });
+
+                if (newsItem.gallery && newsItem.gallery.length > 0) {
+                    const galleryHeading = document.createElement('p');
+                    galleryHeading.className = 'news-card__gallery-title';
+                    galleryHeading.textContent = galleryTitle;
+                    content.appendChild(galleryHeading);
+
+                    const gallery = document.createElement('div');
+                    gallery.className = 'news-card__gallery';
+
+                    newsItem.gallery.forEach(function(image) {
+                        const figure = document.createElement('figure');
+                        figure.className = 'news-card__gallery-item';
+
+                        const galleryImage = document.createElement('img');
+                        galleryImage.className = 'news-card__gallery-image';
+                        galleryImage.src = image.src;
+                        galleryImage.alt = image.alt;
+                        galleryImage.loading = 'lazy';
+                        if (image.fit) galleryImage.style.objectFit = image.fit;
+                        if (image.position) galleryImage.style.objectPosition = image.position;
+                        if (image.background) galleryImage.style.background = image.background;
+
+                        figure.appendChild(galleryImage);
+                        gallery.appendChild(figure);
+                    });
+
+                    content.appendChild(gallery);
+                }
+
+                details.appendChild(content);
+                body.appendChild(details);
+                article.appendChild(body);
+
+                return article;
+            }
+
+            function renderNewsSection() {
+                const newsTitle = document.getElementById('newsTitle');
+                const newsSubtitle = document.getElementById('newsSubtitle');
+                const newsGrid = document.getElementById('newsGrid');
+
+                if (newsTitle) newsTitle.textContent = CONFIG.news.SECTION_TITLE;
+                if (newsSubtitle) newsSubtitle.textContent = CONFIG.news.SECTION_SUBTITLE;
+                if (!newsGrid) return;
+
+                newsGrid.innerHTML = '';
+
+                if (!CONFIG.news.items || CONFIG.news.items.length === 0) {
+                    const emptyCard = document.createElement('article');
+                    emptyCard.className = 'news-card';
+
+                    const emptyBody = document.createElement('div');
+                    emptyBody.className = 'news-card__body';
+
+                    const emptyText = document.createElement('p');
+                    emptyText.className = 'news-card__empty';
+                    emptyText.textContent = CONFIG.news.EMPTY_STATE;
+
+                    emptyBody.appendChild(emptyText);
+                    emptyCard.appendChild(emptyBody);
+                    newsGrid.appendChild(emptyCard);
+                    return;
+                }
+
+                CONFIG.news.items.forEach(function(newsItem) {
+                    newsGrid.appendChild(createNewsCard(newsItem, CONFIG.news.DETAILS_BUTTON_TEXT, CONFIG.news.GALLERY_TITLE));
+                });
+            }
             
             // ==================================
             // Инициализация из конфигурации
@@ -1705,8 +2189,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 // Логотипы
                 const headerLogo = document.getElementById('headerLogo');
                 const footerLogo = document.getElementById('footerLogo');
-                if (headerLogo) headerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'logo-light.png';
-                if (footerLogo) footerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'logo-light.png';
+                if (headerLogo) headerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG';
+                if (footerLogo) footerLogo.src = CONFIG.images.LOGO_DARK_URL || CONFIG.images.LOGO_LIGHT_URL || 'https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG';
                 
                 // Контакты в footer
                 const footerContacts = document.getElementById('footerContacts');
@@ -1775,6 +2259,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                         partnersList.appendChild(link);
                     });
                 }
+
+                renderNewsSection();
                 
                 // Панель доступности
                 const a11yBar = document.getElementById('a11yBar');

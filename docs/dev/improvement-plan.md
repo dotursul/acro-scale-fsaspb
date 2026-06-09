@@ -1,5 +1,5 @@
 # Improvement Plan — Prioritized Roadmap
-> last-updated: 2026-03-21
+> last-updated: 2026-06-09
 
 ## Priority Tiers
 
@@ -46,7 +46,8 @@
 | 22 | **GitHub Actions CI** — validate HTML, check forbidden patterns, auto-deploy on push | ⬜ | Automated quality gates | — |
 | 23 | **Performance audit** — Lighthouse, WebPageTest | ⬜ | Quantified performance baseline | — |
 | 24 | **Structured data expansion** — `Event`, `Place` schemas for competitions | ⬜ | Rich search results | [seo/checklist.md](../seo/checklist.md) |
-| 25 | **Image optimization** — WebP conversion, lazy loading for logos | ⬜ | Smaller payloads | [site-structure.md](../architecture/site-structure.md) |
+| 25 | **Image optimization** — WebP conversion, lazy loading for logos | ⬜ | Smaller payloads (news images already use `loading="lazy"`) | [site-structure.md](../architecture/site-structure.md) |
+| 27 | **News section** — `CONFIG.news` with cards, expandable text, photo gallery | ✅ | Competition results published on homepage | [site-structure.md](../architecture/site-structure.md) |
 | 26 | **Privacy page** — create `privacy.html`, deploy | ⬜ | CONFIG.links.PRIVACY_URL currently points to nonexistent file | — |
 
 ## Quick Wins (< 15 min each)

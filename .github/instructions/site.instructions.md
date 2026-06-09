@@ -9,7 +9,7 @@ applyTo: "index.html"
 2. `<head>`: SEO meta, Open Graph, Twitter Card, JSON-LD, `<style>`
 3. `<body>`:
    - `<script>` CONFIG block — all customizable values
-   - a11y bar → header → hero → quick-actions → footer
+   - a11y bar → header → hero → news → quick-actions → footer
    - `<script>` IIFE — initialization logic
 
 ## CONFIG Object Rules
@@ -17,6 +17,7 @@ applyTo: "index.html"
 - `initFromConfig()` reads CONFIG and applies to DOM via `getElementById`
 - When adding a new CONFIG field: add to CONFIG object → add DOM binding in `initFromConfig()` → add fallback HTML
 - PHONES is an array of `{ number, label }` objects — handle iteration, not a single string
+- News content lives in `CONFIG.news.items` — rendered by `renderNewsSection()` / `createNewsCard()`, not hardcoded in HTML
 
 ## CSS Rules
 - Use CSS custom properties (`:root` variables) for all colors
@@ -28,7 +29,7 @@ applyTo: "index.html"
 
 ## JS Rules
 - All JS inside single IIFE in the closing `<script>` block
-- Functions: `initFromConfig`, `initAccessibility`, `initNavObserver`, `initMetrika`
+- Functions: `initFromConfig`, `renderNewsSection`, `createNewsCard`, `initAccessibility`, `initNavObserver`, `initMetrika`
 - Use vanilla DOM APIs only. No jQuery, no frameworks.
 - IntersectionObserver for nav show/hide (not scroll events)
 - Respect `prefers-reduced-motion` and `[data-no-motion="true"]`
