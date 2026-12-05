@@ -2,23 +2,22 @@
 
 ## Project
 Official website of **Федерация спортивной акробатики Санкт-Петербурга** (ФСАСПБ).
-Single-page static site (`index.html`) hosted on Yandex Cloud Object Storage.
+Single-page static site (`index.html`) published to GitHub Pages.
 
 - **Domain**: `fsaspb.ru` / `www.fsaspb.ru`
-- **Live URL**: `https://www.fsaspb.ru`
+- **Live URL**: `https://fsaspb.ru`
 - **Repo**: `github.com/dotursul/acro-scale-fsaspb`
 
 ## Tech Stack
 | Layer | Technology |
 |-------|-----------|
 | Markup | Single `index.html` (HTML5, embedded CSS + JS) |
-| Hosting | Yandex Cloud Object Storage (bucket `www.fsaspb.ru`) |
-| DNS | Yandex Cloud DNS (zone `fsaspb.ru`) |
-| TLS | Yandex Certificate Manager (Let's Encrypt managed cert) |
-| Assets | Logo/images stored in same bucket under `/logos/` |
-| CDN | **Not yet configured** — planned |
+| Hosting | GitHub Pages (`fsaspb.ru`, Actions workflow `pages.yml`) |
+| DNS | REG.RU (`ns1.reg.ru`, `ns2.reg.ru`) |
+| TLS | GitHub-managed certificate |
+| Assets | Local `logos/` and `news/` files copied into `_site` |
 | Analytics | Yandex.Metrika (ID not yet set in CONFIG) |
-| Deploy | `yc storage s3api put-object` via VS Code task |
+| Deploy | `python scripts/build_pages.py`, then push to `main` |
 
 ## Architecture
 ```
@@ -45,25 +44,19 @@ index.html          — Full site (config → styles → markup → scripts)
 2. **CONFIG-driven**: All user-facing strings, URLs, contacts, images must come from the `CONFIG` object. Never hardcode values in HTML/JS.
 3. **Accessibility first**: Always preserve the a11y bar, high-contrast mode, focus-visible outlines, semantic HTML, ARIA labels.
 4. **Russian language**: All user-facing text is in Russian. Code comments can be in Russian or English.
-5. **No frameworks/build tools**: Pure vanilla HTML/CSS/JS. No npm, no bundlers, no transpilers.
-6. **Deploy via yc CLI**: Use the VS Code task `Deploy index.html to Yandex Cloud`. Never push directly to bucket via console.
-7. **Security**: Never commit credentials, API keys, or service account keys. Yandex Cloud auth is via local `yc` CLI profile.
+5. **No site frameworks**: The public site stays vanilla HTML/CSS/JS. `scripts/build_pages.py` only copies the public manifest into `_site`.
+6. **Deploy via GitHub Pages**: Push validated changes to `main`. Do not deploy with `yc storage`.
+7. **Security**: Never commit credentials, API keys, or service account keys. GitHub auth stays in the OS credential store via `gh`.
 8. **SEO tags**: Always keep `<title>`, `<meta description>`, Open Graph, Twitter Card, and JSON-LD schema in sync with CONFIG.
 
 ## Verify Commands
 ```powershell
-# Deploy to Yandex Cloud (VS Code task)
-& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" storage s3api put-object --bucket www.fsaspb.ru --key index.html --body index.html --content-type 'text/html; charset=utf-8'
-
-# Check bucket status
-& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" storage bucket get --name www.fsaspb.ru --full
-
-# Check certificate status
-& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" certificate-manager certificate get --id fpq038pv1a70q4s08j1o
-
-# Check DNS records
-& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" dns zone list-records --id dnsbuk0ritkkmk95idqg
+python scripts/build_pages.py
+gh run list --workflow pages.yml --limit 5
+curl.exe -IL https://fsaspb.ru/
 ```
+
+Former Yandex Cloud resource notes remain in `docs/infrastructure/yandex-cloud.md` and are not the production path.
 
 ## Docs Map
 | Doc | What it covers |

@@ -1,100 +1,77 @@
 # Deployment Workflow
-> last-updated: 2026-06-09
+> last-updated: 2026-12-05
+
+Production hosting is GitHub Pages for `https://fsaspb.ru/`. The public site is the isolated `_site` directory, not the repository root. Yandex Object Storage is no longer the production target. The old bucket commands are archived in [yandex-cloud.md](../infrastructure/yandex-cloud.md) and are not used for this site.
 
 ## Prerequisites
-- `yc` CLI installed (`$env:USERPROFILE\yandex-cloud\bin\yc.exe`)
-- Authenticated profile configured (`yc config list` to verify)
-- Folder set: `b1gfe727t4k71v5reu6r`
+- GitHub CLI authenticated as `dotursul` (`gh auth status`)
+- Repository: `dotursul/acro-scale-fsaspb`
+- Production branch: `main`
+- Python 3
 
-## Deploy Commands
+## Build
 
-### index.html (main site)
-**VS Code task** (preferred): `Ctrl+Shift+B` → "Deploy index.html to Yandex Cloud"
-
-**Manual**:
 ```powershell
-& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" storage s3api put-object `
-  --bucket www.fsaspb.ru --key index.html --body index.html `
-  --content-type 'text/html; charset=utf-8'
+python scripts/build_pages.py
 ```
 
-### Static files (robots.txt, sitemap.xml, error.html)
+The script reads `public-files.txt`, copies only those files into `_site`, and fails if a listed file is missing, a local link is broken, a credential pattern is present, or a page still points at Yandex Object Storage.
+
+VS Code task: **Build GitHub Pages website**.
+
+## Preview
+
 ```powershell
-# robots.txt
-yc storage s3api put-object --bucket www.fsaspb.ru --key robots.txt --body robots.txt --content-type 'text/plain; charset=utf-8'
-
-# sitemap.xml
-yc storage s3api put-object --bucket www.fsaspb.ru --key sitemap.xml --body sitemap.xml --content-type 'application/xml; charset=utf-8'
-
-# error.html
-yc storage s3api put-object --bucket www.fsaspb.ru --key error.html --body error.html --content-type 'text/html; charset=utf-8'
+python -m http.server 4173 --directory _site
 ```
 
-### Images / logos
+Open `http://127.0.0.1:4173/`.
+
+## Deploy
+
+A push to `main` runs `.github/workflows/pages.yml`. To deploy the current `main` again:
+
 ```powershell
-# PNG
-yc storage s3api put-object --bucket www.fsaspb.ru --key logos/example.png --body logos/example.png --content-type 'image/png'
-
-# JPG
-yc storage s3api put-object --bucket www.fsaspb.ru --key logos/example.jpg --body logos/example.jpg --content-type 'image/jpeg'
-
-# SVG
-yc storage s3api put-object --bucket www.fsaspb.ru --key logos/example.svg --body logos/example.svg --content-type 'image/svg+xml'
+gh workflow run pages.yml --ref main
+gh run list --workflow pages.yml --limit 5
+gh run watch
 ```
 
-### News images
-News photos are stored under `news/<slug>/` in the bucket. Keys must match `CONFIG.news.items[].cover.src` and `gallery[].src`.
+The workflow builds `_site` and uploads that directory as the Pages artifact. It does not publish the repository root and does not use a `CNAME` file. The custom domain `fsaspb.ru` is configured in the repository Pages settings.
+
+## DNS
+
+REG.RU remains the DNS host (`ns1.reg.ru`, `ns2.reg.ru`). Do not change these records from the deploy script.
+
+| Type | Name | Value |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| AAAA | @ | 2606:50c0:8000::153 |
+| AAAA | @ | 2606:50c0:8001::153 |
+| AAAA | @ | 2606:50c0:8002::153 |
+| AAAA | @ | 2606:50c0:8003::153 |
+| CNAME | www | dotursul.github.io. |
+
+Keep the existing `_github-pages-challenge-dotursul` TXT record. `37.140.192.180` must not be an A record for `fsaspb.ru`.
+
+## Verify
 
 ```powershell
-# Example: upload one news photo
-& "$env:USERPROFILE\yandex-cloud\bin\yc.exe" storage s3api put-object `
-  --bucket www.fsaspb.ru `
-  --key news/worldcup26/IMG_8899.PNG `
-  --body news/WorldCup26/IMG_8899.PNG `
-  --content-type 'image/png'
-
-# After adding news items, always redeploy index.html too
-```
-
-Current bucket prefixes: `news/worldcup26/`, `news/chrus26/`, `news/vahro/`, `news/13-19/`.
-
-## Content-Type Reference
-
-| Extension | Content-Type |
-|---|---|
-| `.html` | `text/html; charset=utf-8` |
-| `.css` | `text/css; charset=utf-8` |
-| `.js` | `application/javascript; charset=utf-8` |
-| `.json` | `application/json; charset=utf-8` |
-| `.xml` | `application/xml; charset=utf-8` |
-| `.txt` | `text/plain; charset=utf-8` |
-| `.png` | `image/png` |
-| `.jpg` / `.jpeg` | `image/jpeg` |
-| `.svg` | `image/svg+xml` |
-| `.ico` | `image/x-icon` |
-| `.webp` | `image/webp` |
-
-## Verification After Deploy
-
-```powershell
-# Check bucket contents
-yc storage s3api list-objects --bucket www.fsaspb.ru
-
-# Check specific file exists (HTTP HEAD)
-Invoke-WebRequest -Method Head -Uri "https://www.fsaspb.ru/" | Select-Object StatusCode, Headers
-
-# Full site check
-Start-Process "https://www.fsaspb.ru"
+Resolve-DnsName fsaspb.ru -Type A -Server 8.8.8.8
+curl.exe -IL https://fsaspb.ru/
+curl.exe -IL https://www.fsaspb.ru/
+curl.exe -IL http://fsaspb.ru/
+gh api repos/dotursul/acro-scale-fsaspb/pages --jq "{status,cname,https_enforced,html_url}"
 ```
 
 ## Rollback
-No versioning configured on bucket. Rollback = re-deploy previous file version from git:
+
 ```powershell
-git checkout HEAD~1 -- index.html
-# then deploy
+git revert <commit>
+git push origin main
 ```
 
-Consider enabling bucket versioning for safety:
-```powershell
-yc storage bucket update --name www.fsaspb.ru --versioning versioning-enabled
-```
+Do not force-push. The following push rebuilds and redeploys Pages from `main`.

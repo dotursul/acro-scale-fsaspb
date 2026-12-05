@@ -1,5 +1,9 @@
 # Yandex Cloud Infrastructure
-> last-updated: 2026-06-09
+> last-updated: 2026-12-05
+
+> Archived. Production is GitHub Pages at `https://fsaspb.ru/`. See [deploy.md](../dev/deploy.md). These notes describe the former Yandex Cloud setup and are not the current deploy procedure. Do not delete the cloud resources from this document.
+
+
 
 ## Overview
 

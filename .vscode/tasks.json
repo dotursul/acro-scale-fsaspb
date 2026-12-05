@@ -2,38 +2,49 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Deploy index.html to Yandex Cloud",
+      "label": "Build GitHub Pages website",
       "type": "shell",
-      "command": "& \"$env:USERPROFILE\\yandex-cloud\\bin\\yc.exe\" storage s3api put-object --bucket www.fsaspb.ru --key index.html --body index.html --content-type 'text/html; charset=utf-8'",
+      "command": "python scripts/build_pages.py",
       "group": {
         "kind": "build",
         "isDefault": true
       },
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      },
       "problemMatcher": []
     },
     {
-      "label": "Validate index.html (pre-deploy check)",
+      "label": "Validate public artifact",
       "type": "shell",
-      "command": "$content = Get-Content index.html -Raw -Encoding UTF8; $errors = @(); if ($content -notmatch 'CONFIG\\s*=') { $errors += 'CONFIG object not found' }; if ($content -match '(api[_-]?key|secret|password)\\s*[:=]\\s*[\"''].+[\"'']') { $errors += 'Possible credential detected' }; if ($content -notmatch '<title>') { $errors += 'Missing <title> tag' }; if ($content -notmatch 'meta.*description') { $errors += 'Missing meta description' }; if ($content -notmatch 'application/ld\\+json') { $errors += 'Missing JSON-LD schema' }; if ($errors.Count -gt 0) { Write-Host \"VALIDATION FAILED:\" -ForegroundColor Red; $errors | ForEach-Object { Write-Host \"  - $_\" -ForegroundColor Red }; exit 1 } else { Write-Host 'All checks passed' -ForegroundColor Green }",
+      "command": "python scripts/build_pages.py",
       "group": "test",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      },
       "problemMatcher": []
     },
     {
-      "label": "Deploy with validation",
-      "dependsOn": [
-        "Validate index.html (pre-deploy check)",
-        "Deploy index.html to Yandex Cloud"
-      ],
-      "dependsOrder": "sequence",
+      "label": "Preview website locally",
+      "type": "shell",
+      "command": "python scripts/build_pages.py; if ($LASTEXITCODE -eq 0) { python -m http.server 4173 --directory _site }",
+      "group": "test",
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Deploy GitHub Pages",
+      "type": "shell",
+      "command": "gh workflow run pages.yml --ref main",
       "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Check workflow status",
+      "type": "shell",
+      "command": "gh run list --workflow pages.yml --limit 5",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify production DNS and HTTPS",
+      "type": "shell",
+      "command": "Resolve-DnsName fsaspb.ru -Type A -Server 8.8.8.8; Resolve-DnsName fsaspb.ru -Type AAAA -Server 8.8.8.8; Resolve-DnsName www.fsaspb.ru -Type CNAME -Server 8.8.8.8; curl.exe -IL https://fsaspb.ru/; gh api repos/dotursul/acro-scale-fsaspb/pages --jq '{status,cname,https_enforced,html_url}'",
+      "group": "test",
       "problemMatcher": []
     }
   ]

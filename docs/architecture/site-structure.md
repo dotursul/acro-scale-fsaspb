@@ -1,5 +1,5 @@
 # index.html — Internal Architecture
-> last-updated: 2026-06-09
+> last-updated: 2026-12-05
 
 ## Favicon
 - `<link rel="icon" sizes="192x192">` → `logos/favicon-192.png` (30 KB)
@@ -69,7 +69,7 @@ CONFIG
 
 ### News items (current)
 
-Ordered by recency (newest first). Images are served from `https://storage.yandexcloud.net/www.fsaspb.ru/news/<slug>/...`.
+Ordered by recency (newest first). Images are local files under `news/<Folder>/` and are copied into the GitHub Pages artifact. The folder name keeps the Git-tracked case.
 
 | slug | Event | dateLabel |
 |---|---|---|

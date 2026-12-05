@@ -5,10 +5,10 @@ applyTo: ".vscode/**,*.json,.github/**"
 # Infrastructure & Tooling Instructions
 
 ## VS Code Tasks
-- Deploy task is in `.vscode/tasks.json`
-- Command: `yc storage s3api put-object --bucket www.fsaspb.ru --key index.html --body index.html --content-type 'text/html; charset=utf-8'`
-- Always set `--content-type 'text/html; charset=utf-8'` for HTML files
-- For other file types: set appropriate MIME type (e.g., `text/css`, `application/javascript`, `image/png`)
+- Production deploy is GitHub Pages, not Yandex Object Storage
+- Build task: `python scripts/build_pages.py` (writes only the public `_site` artifact)
+- Deploy task: `gh workflow run pages.yml --ref main`
+- The former `yc storage` commands are archived in `docs/infrastructure/yandex-cloud.md`
 
 ## Yandex Cloud CLI (`yc`)
 - Binary: `$env:USERPROFILE\yandex-cloud\bin\yc.exe`

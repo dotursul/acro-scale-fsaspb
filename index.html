@@ -53,7 +53,7 @@ links.COUNCIL_URL       : "council.html"    — Страница «Совет Ф
 links.CALENDAR_URL      : "calendar.html"   — Страница «Календарь»
 links.CLUBS_URL         : "clubs.html"      — Страница «Клубы»
 links.FEEDBACK_URL      : "#feedback"       — Форма обратной связи (Yandex Forms и т.п.)
-links.PRIVACY_URL       : "privacy.html"    — Политика обработки персональных данных
+links.PRIVACY_URL       : ""                — Политика ПДн (пусто, пока нет утверждённого текста)
 
 СОЦИАЛЬНЫЕ СЕТИ:
 ──────────────────────────────────────────
@@ -79,8 +79,8 @@ SEO И МЕТАДАННЫЕ:
 ──────────────────────────────────────────
 seo.TITLE               : "Федерация спортивной акробатики Санкт-Петербурга"
 seo.DESCRIPTION         : "Официальный сайт Федерации спортивной акробатики..."
-seo.OG_IMAGE            : "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG"
-seo.SITE_URL            : "https://www.fsaspb.ru"
+seo.OG_IMAGE            : "https://fsaspb.ru/logos/fsaspb.PNG"
+seo.SITE_URL            : "https://fsaspb.ru"
 
 АНАЛИТИКА:
 ──────────────────────────────────────────
@@ -107,16 +107,16 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="192x192" href="https://storage.yandexcloud.net/www.fsaspb.ru/logos/favicon-192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://storage.yandexcloud.net/www.fsaspb.ru/logos/favicon-32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://storage.yandexcloud.net/www.fsaspb.ru/logos/favicon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon-192.png">
     
     <!-- SEO: Замените на актуальные данные из CONFIG.seo -->
     <title>Федерация спортивной акробатики Санкт-Петербурга</title>
     <meta name="description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга. Документы, правила, календарь соревнований, информация о клубах.">
     <meta name="keywords" content="спортивная акробатика, Санкт-Петербург, федерация, соревнования, клубы">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.fsaspb.ru/">
+    <link rel="canonical" href="https://fsaspb.ru/">
     <meta name="geo.region" content="RU-SPE">
     <meta name="geo.placename" content="Санкт-Петербург">
     
@@ -124,15 +124,15 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
     <meta property="og:type" content="website">
     <meta property="og:title" content="Федерация спортивной акробатики Санкт-Петербурга">
     <meta property="og:description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга">
-    <meta property="og:image" content="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG">
-    <meta property="og:url" content="https://www.fsaspb.ru">
+    <meta property="og:image" content="https://fsaspb.ru/logos/fsaspb.PNG">
+    <meta property="og:url" content="https://fsaspb.ru/">
     <meta property="og:locale" content="ru_RU">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Федерация спортивной акробатики Санкт-Петербурга">
     <meta name="twitter:description" content="Официальный сайт Федерации спортивной акробатики Санкт-Петербурга">
-    <meta name="twitter:image" content="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG">
+    <meta name="twitter:image" content="https://fsaspb.ru/logos/fsaspb.PNG">
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -141,8 +141,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
         "@type": "SportsOrganization",
         "name": "Федерация спортивной акробатики Санкт-Петербурга",
         "alternateName": "ФСАСПБ",
-        "url": "https://www.fsaspb.ru",
-        "logo": "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
+        "url": "https://fsaspb.ru/",
+        "logo": "https://fsaspb.ru/logos/fsaspb.PNG",
         "description": "Региональная общественная организация, развивающая спортивную акробатику в Санкт-Петербурге",
         "address": {
             "@type": "PostalAddress",
@@ -1427,15 +1427,15 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             
             // Изображения (замените пути на актуальные)
             images: {
-                LOGO_LIGHT_URL: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
-                LOGO_DARK_URL: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
+                LOGO_LIGHT_URL: "logos/fsaspb.PNG",
+                LOGO_DARK_URL: "logos/fsaspb.PNG",
                 HERO_IMAGE_URL: "",
                 HERO_VIDEO_URL: "hero-video.mp4",
                 HERO_VIDEO_POSTER: "hero-poster.jpg",
                 PARTNER_LOGOS: [
-                    { src: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/sports-committee.jpg", alt: "Комитет по физической культуре и спорту Санкт-Петербурга", url: "https://kfis.gov.spb.ru/" },
-                    { src: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/min-sports-rf.png", alt: "Министерство спорта России", url: "https://minsport.gov.ru/" },
-                    { src: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/gymnastics-rf.png", alt: "Федерация гимнастики России", url: "https://sportgymrus.ru/" }
+                    { src: "logos/sports-committee.jpg", alt: "Комитет по физической культуре и спорту Санкт-Петербурга", url: "https://kfis.gov.spb.ru/" },
+                    { src: "logos/min-sports-rf.png", alt: "Министерство спорта России", url: "https://minsport.gov.ru/" },
+                    { src: "logos/gymnastics-rf.png", alt: "Федерация гимнастики России", url: "https://sportgymrus.ru/" }
                 ]
             },
             
@@ -1448,7 +1448,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 CALENDAR_URL: "https://fsaspb.lsport.net/Page/7100125f-d340-4ba9-a116-1c6090d70ac2",
                 CLUBS_URL: "https://fsaspb.lsport.net/Page/668a0a2e-3862-4197-87b7-50e930e2e583",
                 FEEDBACK_URL: "#feedback",
-                PRIVACY_URL: "privacy.html"
+                PRIVACY_URL: ""
             },
             
             // Социальные сети
@@ -1477,8 +1477,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             seo: {
                 TITLE: "Федерация спортивной акробатики Санкт-Петербурга",
                 DESCRIPTION: "Официальный сайт Федерации спортивной акробатики Санкт-Петербурга",
-                OG_IMAGE: "https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG",
-                SITE_URL: "https://www.fsaspb.ru"
+                OG_IMAGE: "https://fsaspb.ru/logos/fsaspb.PNG",
+                SITE_URL: "https://fsaspb.ru"
             },
             
             // Яндекс.Метрика
@@ -1522,7 +1522,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                             "Поздравляем спортсменов с достойными результатами и успешным выступлением на международном старте! Благодарим тренерский штаб за качественную подготовку атлетов."
                         ],
                         cover: {
-                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/worldcup26/IMG_8899.PNG",
+                            src: "news/WorldCup26/IMG_8899.PNG",
                             alt: "Сборная России по спортивной акробатике с медалями на фоне баннера Кубка мира в Бургасе",
                             fit: "contain",
                             position: "center center",
@@ -1530,14 +1530,14 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                         },
                         gallery: [
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/worldcup26/IMG_8900.PNG",
+                                src: "news/WorldCup26/IMG_8900.PNG",
                                 alt: "Церемония награждения смешанных пар на этапе Кубка мира в Бургасе: Елизавета Медведева и Олег Майоров с золотыми медалями",
                                 fit: "contain",
                                 position: "center center",
                                 background: "#eef2f8"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/worldcup26/IMG_8901.PNG",
+                                src: "news/WorldCup26/IMG_8901.PNG",
                                 alt: "Церемония награждения женских троек на этапе Кубка мира в Бургасе: Ксения Красивская, Лилия Боталова и Анна Астафьева с серебряными медалями",
                                 fit: "contain",
                                 position: "center center",
@@ -1560,7 +1560,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                             "Поздравляем спортсменов с заслуженными наградами и желаем дальнейших успехов на международной арене. Благодарим тренеров за подготовку спортсменов к главным стартам сезона!"
                         ],
                         cover: {
-                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/chrus26/IMG_8849.PNG",
+                            src: "news/ChRus26/IMG_8849.PNG",
                             alt: "Церемония награждения смешанных пар на Чемпионате России в Красноярске: Елизавета Медведева и Олег Майоров с золотыми медалями",
                             fit: "contain",
                             position: "center center",
@@ -1568,14 +1568,14 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                         },
                         gallery: [
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/chrus26/IMG_8848.PNG",
+                                src: "news/ChRus26/IMG_8848.PNG",
                                 alt: "Церемония награждения женских троек на Чемпионате России в Красноярске",
                                 fit: "contain",
                                 position: "center center",
                                 background: "#eef2f8"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/chrus26/IMG_8850.PNG",
+                                src: "news/ChRus26/IMG_8850.PNG",
                                 alt: "Общее фото победителей и призёров Чемпионата России по спортивной акробатике в Красноярске",
                                 fit: "contain",
                                 position: "center center",
@@ -1598,34 +1598,34 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                             "Соревнования памяти Евгения Николаевича Вахрамеева - это не только дань уважения, но и продолжение дела, которому он посвятил свою жизнь."
                         ],
                         cover: {
-                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/vahro-memorial-collage.jpg",
+                            src: "news/Vahro/photo_2026-05-25_10-49-37.jpg",
                             alt: "Коллаж памяти заслуженного тренера России Евгения Николаевича Вахрамеева"
                         },
                         gallery: [
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/vahro-opening-ceremony.jpg",
+                                src: "news/Vahro/IMG_4592.JPG",
                                 alt: "Участник церемонии на соревнованиях памяти Евгения Вахрамеева обращается к юным спортсменам"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/vahro-award-meeting.jpg",
+                                src: "news/Vahro/IMG_4619.JPG",
                                 alt: "Участники соревнований памяти Евгения Вахрамеева во время общения на церемонии"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/IMG_4572.jpg",
+                                src: "news/Vahro/IMG_4572.jpg",
                                 alt: "Общий вид соревновательной площадки и церемонии открытия турнира памяти Евгения Вахрамеева",
                                 fit: "contain",
                                 position: "center center",
                                 background: "#eef2f8"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/IMG_4624.jpg",
+                                src: "news/Vahro/IMG_4624.jpg",
                                 alt: "Общее фото участников, тренеров и призеров соревнований памяти Евгения Вахрамеева",
                                 fit: "contain",
                                 position: "center center",
                                 background: "#eef2f8"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/vahro/IMG_4646.jpg",
+                                src: "news/Vahro/IMG_4646.jpg",
                                 alt: "Церемония награждения призеров на соревнованиях памяти Евгения Вахрамеева",
                                 fit: "contain",
                                 position: "center center",
@@ -1648,7 +1648,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                             "Благодарим тренеров за огромный вклад в подготовку спортсменов."
                         ],
                         cover: {
-                            src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/13-19/russia-juniors-podium.png",
+                            src: "news/13-19/IMG_8280.PNG",
                             alt: "Елизавета Печорина и Артем Федоров с золотыми медалями и дипломами Первенства России",
                             fit: "contain",
                             position: "center center",
@@ -1656,11 +1656,11 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                         },
                         gallery: [
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/13-19/russia-juniors-portrait.png",
+                                src: "news/13-19/IMG_8281.PNG",
                                 alt: "Елизавета Печорина и Артем Федоров перед выступлением на Первенстве России"
                             },
                             {
-                                src: "https://storage.yandexcloud.net/www.fsaspb.ru/news/13-19/russia-juniors-balance.png",
+                                src: "news/13-19/IMG_8282.PNG",
                                 alt: "Елизавета Печорина и Артем Федоров выполняют балансный элемент на Первенстве России"
                             }
                         ]
@@ -1731,7 +1731,7 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
     <header class="header" role="banner">
         <div class="header__top">
             <div class="header__brand">
-                <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG" alt="Логотип Федерации спортивной акробатики Санкт-Петербурга" class="header__logo" id="headerLogo">
+                <img src="logos/fsaspb.PNG" alt="Логотип Федерации спортивной акробатики Санкт-Петербурга" class="header__logo" id="headerLogo">
                 <span class="header__title" id="headerTitle">Федерация спортивной акробатики Санкт‑Петербурга</span>
             </div>
             
@@ -1741,7 +1741,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                         <circle cx="11" cy="11" r="8"></circle>
                         <path d="m21 21-4.35-4.35"></path>
                     </svg>
-                    <input type="search" class="header__search-input" placeholder="Поиск по сайту..." aria-label="Поиск по сайту">
+                    <input type="search" id="siteSearch" class="header__search-input" placeholder="Поиск по сайту..." aria-label="Поиск по сайту" aria-controls="searchStatus">
+                    <p id="searchStatus" class="sr-only" aria-live="polite"></p>
                 </div>
                 
                 <div class="header__socials">
@@ -1949,11 +1950,11 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
     </main>
     
     <!-- FOOTER -->
-    <footer class="footer" role="contentinfo">
+    <footer class="footer" id="feedback" role="contentinfo">
         <div class="footer__main">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG" alt="Логотип Федерации" class="footer__logo" id="footerLogo">
+                    <img src="logos/fsaspb.PNG" alt="Логотип Федерации" class="footer__logo" id="footerLogo">
                     <span class="footer__title">Федерация спортивной акробатики Санкт‑Петербурга</span>
                 </div>
                 
@@ -1964,7 +1965,6 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 </div>
                 
                 <div class="footer__links">
-                    <a href="privacy.html" id="footerPrivacy">Политика обработки ПДн</a>
                     <a href="#feedback" id="footerFeedback">Обратная связь</a>
                     <a href="sitemap.html">Карта сайта</a>
                 </div>
@@ -1973,9 +1973,9 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             <div class="footer__partners">
                 <div class="footer__partners-title">Партнёры</div>
                 <div class="footer__partners-list" id="partnersList">
-                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/sports-committee.jpg" alt="Комитет по физической культуре и спорту Санкт-Петербурга" class="partner-logo">
-                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/min-sports-rf.png" alt="Министерство спорта России" class="partner-logo">
-                    <img src="https://storage.yandexcloud.net/www.fsaspb.ru/logos/gymnastics-rf.png" alt="Федерация гимнастики России" class="partner-logo">
+                    <img src="logos/sports-committee.jpg" alt="Комитет по физической культуре и спорту Санкт-Петербурга" class="partner-logo">
+                    <img src="logos/min-sports-rf.png" alt="Министерство спорта России" class="partner-logo">
+                    <img src="logos/gymnastics-rf.png" alt="Федерация гимнастики России" class="partner-logo">
                 </div>
             </div>
         </div>
@@ -2189,8 +2189,8 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                 // Логотипы
                 const headerLogo = document.getElementById('headerLogo');
                 const footerLogo = document.getElementById('footerLogo');
-                if (headerLogo) headerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG';
-                if (footerLogo) footerLogo.src = CONFIG.images.LOGO_DARK_URL || CONFIG.images.LOGO_LIGHT_URL || 'https://storage.yandexcloud.net/www.fsaspb.ru/logos/fsaspb.PNG';
+                if (headerLogo) headerLogo.src = CONFIG.images.LOGO_LIGHT_URL || 'logos/fsaspb.PNG';
+                if (footerLogo) footerLogo.src = CONFIG.images.LOGO_DARK_URL || CONFIG.images.LOGO_LIGHT_URL || 'logos/fsaspb.PNG';
                 
                 // Контакты в footer
                 const footerContacts = document.getElementById('footerContacts');
@@ -2228,10 +2228,16 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
                     footerLegal.textContent = 'ИНН: ' + CONFIG.contacts.INN + ' | ОГРН: ' + CONFIG.contacts.OGRN;
                 }
                 
-                // Footer ссылки
-                const footerPrivacy = document.getElementById('footerPrivacy');
+                // Footer ссылки. Политика ПДн показывается только при утверждённом адресе.
+                const footerLinks = document.querySelector('.footer__links');
                 const footerFeedback = document.getElementById('footerFeedback');
-                if (footerPrivacy) footerPrivacy.href = CONFIG.links.PRIVACY_URL || '#';
+                if (footerLinks && CONFIG.links.PRIVACY_URL) {
+                    const footerPrivacy = document.createElement('a');
+                    footerPrivacy.id = 'footerPrivacy';
+                    footerPrivacy.href = CONFIG.links.PRIVACY_URL;
+                    footerPrivacy.textContent = 'Политика обработки ПДн';
+                    footerLinks.insertBefore(footerPrivacy, footerFeedback);
+                }
                 if (footerFeedback) footerFeedback.href = CONFIG.links.FEEDBACK_URL || '#';
                 
                 // Год
@@ -2480,8 +2486,31 @@ hero.CTA_SECONDARY_TEXT : "Календарь событий"
             // ==================================
             // Инициализация
             // ==================================
+            function initSiteSearch() {
+                const input = document.getElementById('siteSearch');
+                const status = document.getElementById('searchStatus');
+                if (!input) return;
+
+                input.addEventListener('input', function() {
+                    const query = input.value.trim().toLowerCase();
+                    const cards = document.querySelectorAll('.news-card, .action-card');
+                    let visible = 0;
+
+                    cards.forEach(function(card) {
+                        const matches = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+                        card.hidden = !matches;
+                        if (matches) visible += 1;
+                    });
+
+                    if (status) {
+                        status.textContent = query ? ('Найдено: ' + visible) : '';
+                    }
+                });
+            }
+
             document.addEventListener('DOMContentLoaded', function() {
                 initFromConfig();
+                initSiteSearch();
                 initAccessibility();
                 initNavObserver();
                 initMetrika();

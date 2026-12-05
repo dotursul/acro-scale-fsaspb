@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.fsaspb.ru/sitemap.xml
-Host: https://www.fsaspb.ru
+Sitemap: https://fsaspb.ru/sitemap.xml
+Host: https://fsaspb.ru

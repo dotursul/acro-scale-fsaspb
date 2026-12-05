@@ -29,7 +29,7 @@ applyTo: "index.html"
 
 ## JS Rules
 - All JS inside single IIFE in the closing `<script>` block
-- Functions: `initFromConfig`, `renderNewsSection`, `createNewsCard`, `initAccessibility`, `initNavObserver`, `initMetrika`
+- Functions: `initFromConfig`, `renderNewsSection`, `createNewsCard`, `initSiteSearch`, `initAccessibility`, `initNavObserver`, `initMetrika`
 - Use vanilla DOM APIs only. No jQuery, no frameworks.
 - IntersectionObserver for nav show/hide (not scroll events)
 - Respect `prefers-reduced-motion` and `[data-no-motion="true"]`

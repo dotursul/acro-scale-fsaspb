@@ -1,0 +1,27 @@
+# Public GitHub Pages manifest. One repo-relative path per line.
+index.html
+404.html
+sitemap.html
+robots.txt
+sitemap.xml
+favicon-32.png
+favicon-192.png
+logos/fsaspb.PNG
+logos/sports-committee.jpg
+logos/min-sports-rf.png
+logos/gymnastics-rf.png
+news/WorldCup26/IMG_8899.PNG
+news/WorldCup26/IMG_8900.PNG
+news/WorldCup26/IMG_8901.PNG
+news/ChRus26/IMG_8848.PNG
+news/ChRus26/IMG_8849.PNG
+news/ChRus26/IMG_8850.PNG
+news/Vahro/photo_2026-05-25_10-49-37.jpg
+news/Vahro/IMG_4592.JPG
+news/Vahro/IMG_4619.JPG
+news/Vahro/IMG_4572.jpg
+news/Vahro/IMG_4624.jpg
+news/Vahro/IMG_4646.jpg
+news/13-19/IMG_8280.PNG
+news/13-19/IMG_8281.PNG
+news/13-19/IMG_8282.PNG
